@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Black-Scholes IV Calculator</title>	
+	<!-- External files -->	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js"></script>
+<!--
+    <script src='http://code.jquery.com/jquery-2.1.1.min.js'></script>
+    <script src='http://code.jquery.com/ui/1.10.4/jquery-ui.min.js'></script>
+-->
+	<!-- Local files -->	
+	<link rel='stylesheet' type='text/css' href='jquery/jquery-ui-1.10.4.custom.min.css'>
+    <script type='text/javascript' language='javascript' src='blackscholes.js'></script>
+	<script type='text/javascript' language='javascript' src='bsm_volatility.js'></script>    
+	<link rel='stylesheet' type='text/css' href='bsm_volatility.css'>
+</head>
+<body>
+	<h1>Options Implied Volatility Calculator</h1>
+    <div class='wrapper'>
+		<div class='box-1'>
+		<table class='table-1'><tbody>
+			<tr>
+				<td class='col-1'>Days to Expiration</td>
+				<td><input id='dte' name='dte'><span class='suffix'>day(s)</span></td>
+			</tr><tr>
+				<td>Strike Price<span class='prefix'>$</span></td>
+				<td><input id='strike'></td>
+			</tr><tr>
+				<td>Stock Price<span class='prefix'>$</span></td>
+				<td><input id='stock'></td>
+			</tr><tr>
+				<td>Interest Rate</td>
+				<td><input id='interest'><span class='suffix'>%</span></td>
+			</tr></tbody>
+		</table>
+		</div>
+		<div class='box-2'>
+		<table class='table-2'><tbody>
+			<tr>
+				<td class='center' colspan='2'>
+					<div id='buttonset-putcall'>
+						<label for='button-call'>Call</label>
+						<input type='radio' id='button-call' name='option-type' checked='checked'>
+						<label for='button-put'>Put</label>
+						<input type='radio' id='button-put' name='option-type'>
+					</div>
+				</td>
+			</tr><tr>
+				<td>Option Premium<span class='prefix'>($)</span></td>
+				<td class='right'><input id='premium' value=0 ></td>
+			</tr><tr>
+				<td>Implied Volatility</td>
+				<td class='right'><input id='volatility' value='0 %' readonly></td>
+			</tr><tr>
+				<td class='center' colspan='2'><button id='button-calculate'>Calculate</button></td>
+			</tr></body>
+		</table>
+		</div>
+	</div>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<link rel="shortcut icon" type="image/ico" href="http://www.datatables.net/favicon.ico">
+	<meta name="viewport" content="initial-scale=1.0, maximum-scale=2.0">
+
+	<title>Black-Scholes Option Chain</title>
+	
+	<!-- External files -->
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js"></script>
+
+<!--
+	<script src="http://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+	<link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.4/themes/humanity/jquery-ui.css"> 
+-->
+	<script src="http://cdn.datatables.net/1.10.0/js/jquery.dataTables.js"></script>
+	<link rel="stylesheet" type="text/css" href="http://cdn.datatables.net/1.10.0/css/jquery.dataTables.css"> 
+	<script src="http://cdn.datatables.net/plug-ins/e9421181788/integration/jqueryui/dataTables.jqueryui.js"></script>
+	<link rel="stylesheet" type="text/css" href="http://cdn.datatables.net/plug-ins/e9421181788/integration/jqueryui/dataTables.jqueryui.css"> 
+	
+	<link href='http://fonts.googleapis.com/css?family=Lato:400' rel='stylesheet' type='text/css'>
+
+	<script type="text/javascript" src="http://www.amcharts.com/lib/3/amcharts.js"></script>
+	<script type="text/javascript" src="http://www.amcharts.com/lib/3/serial.js"></script>
+	<script type="text/javascript" src="http://www.amcharts.com/lib/3/amstock.js"></script>
+	<script type="text/javascript" src="http://www.amcharts.com/lib/3/themes/light.js"></script>
+	
+	<!-- Local files -->
+	
+	<script type="text/javascript" language="javascript" src="blackscholes.js"></script>
+	<link rel="stylesheet" type="text/css" href="blackscholes.css"></script>
+	<link rel="stylesheet" type="text/css" href="jquery-ui-1.10.4.custom/css/custom-theme/jquery-ui-1.10.4.custom.min.css"></script>
+<!--	
+	<script type="text/javascript" language="javascript" src="amCharts/candlestick.js"></script>
+	<link rel="stylesheet" type="text/css" href="amCharts/candlestick.css"></script>
+
+	<link rel="stylesheet" type="text/css" href="jquery.dataTables.css">	
+	<link rel="stylesheet" type="text/css" href="../resources/syntax/shCore.css">
+	<link rel="stylesheet" type="text/css" href="../resources/demo.css">
+.ui-widget: Class to be applied to the outer container of all widgets. Applies font-family and font size to widgets.
+.ui-widget-header: Class to be applied to header containers. Applies header container styles to an element and its child text, links, and icons.
+.ui-widget-content: Class
+-->
+	
+</head>
+<body>
+<div class="option-chain">
+	<h1>BLACK-SCHOLES MODEL OPTION CHAIN</h1>	
+	<form id="mainForm">
+		<table class="input-form">	
+			<tr><td>Stock Price:</td><td class="right">$</td><td><input type="number" value=100 id="stock"></td></td></tr>
+			<tr><td colspan=2>DTE:</td><td><input type="number" value=30 id="DTE"> days</td></tr>
+			<tr><td colspan=2>Interest Rates:</td><td><input type="number" value=0.25 id="interest"> %</td></tr>
+			<tr><td colspan=2>Volatility:</td><td><input type="number" value=20 id="volatility"> %</td></tr>
+		</table>
+	</form> 
+	<button onclick="updateForm()">Update with Form Data</button>
+	<button onclick="updateExternal()">Update with External Data</button>
+	<div id="tabs">
+		<ul>
+			<li><a href="#tab1">Front Month</a></li>
+			<li><a href="#tab2">Front Month + 1</a></li>
+			<li><a href="#tab3">Front Month + 2</a></li>
+		</ul>
+		<div id="tab1">
+			<h2 id="dte1">Front Month</h2>
+			<table class="display" id="month1">
+			<thead class="center">
+				<tr>
+					<th colspan="3">CALL</th>
+					<th rowspan="2">Strike</th>
+					<th colspan="3">PUT</th>
+					<th rowspan="2">Gamma</th>
+					<th rowspan="2">Vega</th>
+				</tr>
+				<tr>
+					<th></th><th></th><th></th><th></th><th></th><th></th>					
+				</tr>
+			</thead>
+			<tfoot class="center">
+				<th>Premium</th>
+				<th>Delta</th>
+				<th>Theta</th>
+				<th>Strike</th>
+				<th>Premium</th>
+				<th>Delta</th>
+				<th>Theta</th>
+				<th>Gamma</th>
+				<th>Vega</th>
+			</tfoot>
+			</table>
+		</div>
+		<div id="tab2">
+			<h2 id="dte2">Front Month + 1 Month</h2>
+			<table class="display" id="month2">
+			
+			<thead class="center">
+				<tr>
+					<th colspan="3">CALL</th>
+					<th rowspan="2">Strike</th>
+					<th colspan="3">PUT</th>
+					<th rowspan="2">Gamma</th>
+					<th rowspan="2">Vega</th>
+				</tr>
+				<tr>
+					<th></th><th></th><th></th><th></th><th></th><th></th>
+				</tr>
+			</thead>
+			<tfoot class="center">
+				<th>Premium</th>
+				<th>Delta</th>
+				<th>Theta</th>
+				<th>Strike</th>
+				<th>Premium</th>
+				<th>Delta</th>
+				<th>Theta</th>
+				<th>Gamma</th>
+				<th>Vega</th>
+			</tfoot>
+			</table>
+		</div>
+		<div id="tab3">
+			<h2 id="dte3">Front Month + 2 Months</h2>
+			<table class="display" id="month3">
+			<thead class="center">
+				<tr>
+					<th colspan="3">CALL</th>
+					<th rowspan="2">Strike</th>
+					<th colspan="3">PUT</th>
+					<th rowspan="2">Gamma</th>
+					<th rowspan="2">Vega</th>
+				</tr>
+				<tr>
+					<th></th><th></th><th></th><th></th><th></th><th></th>
+				</tr>
+			</thead>
+			<tfoot class="center">
+				<th>Premium</th>
+				<th>Delta</th>
+				<th>Theta</th>
+				<th>Strike</th>
+				<th>Premium</th>
+				<th>Delta</th>
+				<th>Theta</th>
+				<th>Gamma</th>
+				<th>Vega</th>
+			</tfoot>
+			</table>
+		</div>
+	</div>
+	<button onclick="updateForm()">Update with Form Data</button>
+	<button onclick="updateExternal()">Update with External Data</button>
+	<div id="chartdiv"></div>	
+
+
+</body>
+</html>

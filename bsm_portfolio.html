@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title>BSM Options Portfolio</title>
+    <!-- External files -->
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
+    <script type='text/javascript' src='http://www.amcharts.com/lib/3/amcharts.js'></script>
+    <script type='text/javascript' src='http://www.amcharts.com/lib/3/serial.js'></script>
+    <script type='text/javascript' src='http://www.amcharts.com/lib/3/amstock.js'></script>
+    <script type='text/javascript' src='http://www.amcharts.com/lib/3/themes/light.js'></script>
+    <script type='text/javascript' src='http://www.amcharts.com/lib/3/exporting/amexport_combined.js'></script>	
+	<!-- Internal files -->
+	<script src='blackscholes.js'></script>
+    <script src='bsm_portfolio.js'></script>
+    <link rel='stylesheet' type='text/css' href='jquery/jquery-ui-1.10.4.custom.min.css'>
+    <link rel='stylesheet' type='text/css' href='bsm_portfolio.css'>
+</head>
+<body>
+<div class='box-portfolio' id='input-portfolio'>
+	<table>
+	<tr class='table-head'>
+		<th><span class='ui-icon ui-icon-zoomin btn-zoomin'></span></th>
+		<th><input type='checkbox' id='p1-check' checked><label for='p1-check'>P1</label></th>
+		<th><input type='checkbox' id='p2-check'><label for='p2-check'>P2</label></th>
+		<th><input type='checkbox' id='p3-check'><label for='p3-check'>P3</label></th>
+		<th><input type='checkbox' id='p4-check'><label for='p4-check'>P4</label></th>
+	</tr>
+	<tr class='hide-detail'>
+		<td>Volatility (%)</td>
+		<td><input class='spinner' id='entry-vol' type='text'></td>
+		<td><input id='p2-entry-vol' readonly></td>
+		<td><input id='p3-entry-vol' readonly></td>
+		<td><input id='p4-entry-vol' readonly></td>
+	</tr>
+	<tr>
+		<td>Expiry Date</td>
+		<td><input id='p1-exp' class='date' type='text'></td>
+		<td><input id='p2-exp' class='date' type='text'></td>
+		<td><input id='p3-exp' class='date' type='text'></td>
+		<td><input id='p4-exp' class='date' type='text'></td>
+	</tr>
+	<tr class='input-option'>
+		<td>Long/Short</td>
+		<td><select id='p1-dir'><option value='long'>Long</option><option value='short'>Short</option></select></td>
+		<td><select id='p2-dir'><option value='long'>Long</option><option value='short'>Short</option></select></td>
+		<td><select id='p3-dir'><option value='long'>Long</option><option value='short'>Short</option></select></td>
+		<td><select id='p4-dir'><option value='long'>Long</option><option value='short'>Short</option></select></td>
+	</tr>
+	<tr class='input-option'>
+		<td>Call/Put</td>
+		<td><select id='p1-type'><option value='call'>Call</option><option value='put'>Put</option></select></td>
+		<td><select id='p2-type'><option value='call'>Call</option><option value='put'>Put</option></select></td>
+		<td><select id='p3-type'><option value='call'>Call</option><option value='put'>Put</option></select></td>
+		<td><select id='p4-type'><option value='call'>Call</option><option value='put'>Put</option></select></td>
+	</tr>
+	<tr class='input-option'>
+		<td>Strike</td>
+		<td><input class='spinner' id='p1-strike' type='text'></td>
+		<td><input class='spinner' id='p2-strike' type='text'></td>
+		<td><input class='spinner' id='p3-strike' type='text'></td>
+		<td><input class='spinner' id='p4-strike' type='text'></td>
+	</tr>
+	<tr class='head-premiums hide-detail'>
+        <td>Premium ($)</td>
+        <td><input id='p1-prem' readonly></td>
+        <td><input id='p2-prem' readonly></td>
+        <td><input id='p3-prem' readonly></td>
+        <td><input id='p4-prem' readonly></td>
+	</tr>
+	<tr class='hide-detail'>
+		<td>Greeks</td>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='p1-greeks-icon'></span></th>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='p2-greeks-icon'></span></th>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='p3-greeks-icon'></span></th>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='p4-greeks-icon'></span></th>
+	</tr>
+	<tr class='hidden'>
+		<td>Intrinsic</td>
+		<td><input id='p1-int' readonly></td>
+		<td><input id='p2-int' readonly></td>
+		<td><input id='p3-int' readonly></td>
+		<td><input id='p4-int' readonly></td>
+	</tr>
+	<tr class='hidden'>
+		<td>Extrinsic</td>
+		<td><input id='p1-ext' readonly></td>
+		<td><input id='p2-ext' readonly></td>
+		<td><input id='p3-ext' readonly></td>
+		<td><input id='p4-ext' readonly></td>
+	</tr>
+	<tr class='hide-detail'>
+		<th colspan='5'>Current Position</th>
+	</tr>
+	<tr class='hide-detail'>
+        <td>Volatility (%)</td>
+        <td><input class='spinner' id='exit-vol' type='text'></td>
+		<td><input id='p2-exit-vol' readonly></td>
+		<td><input id='p3-exit-vol' readonly></td>
+		<td><input id='p4-exit-vol' readonly></td>
+    </tr>
+	<tr class='head-premiums hide-detail'>
+        <td>Premium ($)</td>
+        <td><input id='q1-prem' readonly></td>
+        <td><input id='q2-prem' readonly></td>
+        <td><input id='q3-prem' readonly></td>
+        <td><input id='q4-prem' readonly></td>
+    </tr>
+	<tr class='hide-detail'>
+		<td>Greeks</td>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='q1-greeks-icon'></span></th>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='q2-greeks-icon'></span></th>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='q3-greeks-icon'></span></th>
+		<th><span class='ui-icon ui-icon-info btn-greek' id='q4-greeks-icon'></span></th>
+	</tr>
+	<tr class='hidden'>
+        <td>Intrinsic</td>
+        <td><input id='q1-int' readonly></td>
+        <td><input id='q2-int' readonly></td>
+        <td><input id='q3-int' readonly></td>
+        <td><input id='q4-int' readonly></td>
+    </tr>
+	<tr class='hidden'>
+        <td>Extrinsic</td>
+        <td><input id='q1-ext' readonly></td>
+        <td><input id='q2-ext' readonly></td>
+        <td><input id='q3-ext' readonly></td>
+        <td><input id='q4-ext' readonly></td>
+    </tr>
+	<tr>
+        <td>Profit/Loss</td>
+        <td><input id='q1-pnl' readonly></td>
+        <td><input id='q2-pnl' readonly></td>
+        <td><input id='q3-pnl' readonly></td>
+        <td><input id='q4-pnl' readonly></td>
+	</tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='p1-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks #1 (Entry)</th></tr>
+		<tr><td>Delta:</td><td><input id='p1-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='p1-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='p1-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='p1-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='p2-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks #2 (Entry)</th></tr>
+		<tr><td>Delta:</td><td><input id='p2-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='p2-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='p2-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='p2-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='p3-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks #3 (Entry)</th></tr>
+		<tr><td>Delta:</td><td><input id='p3-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='p3-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='p3-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='p3-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='p4-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks #4 (Entry)</th></tr>
+		<tr><td>Delta:</td><td><input id='p4-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='p4-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='p4-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='p4-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='q1-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks P1 (Current)</th></tr>
+		<tr><td>Delta:</td><td><input id='q1-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='q1-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='q1-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='q1-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='q2-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks P2 (Current)</th></tr>
+		<tr><td>Delta:</td><td><input id='q2-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='q2-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='q2-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='q2-t' readonly></td></tr>
+	</table>
+</div>	
+<div class='box-greeks hidden ui-front' id='q3-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks P3 (Current)</th></tr>
+		<tr><td>Delta:</td><td><input id='q3-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='q3-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='q3-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='q3-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-greeks hidden ui-front' id='q4-greeks'>
+	<table>
+		<tr><th colspan='2'>Greeks P4 (Current)</th></tr>
+		<tr><td>Delta:</td><td><input id='q4-d' readonly></td></tr>
+		<tr><td>Gamma:</td><td><input id='q4-g' readonly></td></tr>
+		<tr><td>Vega:</td><td><input id='q4-v' readonly></td></tr>
+		<tr><td>Theta:</td><td><input id='q4-t' readonly></td></tr>
+	</table>
+</div>
+<div class='box-controls' id='input-controls'>
+	<table>
+		<tr><td></td><th>Date</th><th>Stock ($)</th></tr>
+		<tr><td>Entry</td>
+			<td><span class='ui-icon ui-icon-blank'></span><input id='entry-date' class='date' type='text'><span class='ui-icon ui-icon-blank'></span></td>
+			<td><input class='spinner' id='entry-stock' type='text'><span class='ui-icon ui-icon-refresh btn-refresh-entry-stock' title='Refresh price from chart'></span></td></tr>
+		<tr><td>Exit</td>
+			<td><span class='ui-icon ui-icon-triangle-1-w btn-exitdate-back' title='Exit Date: Step 1 day back'></span><input id='exit-date' class='date' type='text'><span class='ui-icon ui-icon-triangle-1-e btn-exitdate-fwd' title='Exit Date: Step 1 day forward'></span></td>
+			<td><input class='spinner' id='exit-stock' type='text'><span class='ui-icon ui-icon-refresh btn-refresh-exit-stock' title='Refresh price from chart'></span></td>
+		</tr>
+	</table>
+</div>
+<div class='box-chart-buttons'>
+	<table>
+		<tr><th>Symbol</th><th>Start Date</th><th>End Date</th></tr>
+		<tr>
+			<td><input id='symbol' type='text' value='SPY'></td>
+			<td><input class='date' id='start-date' type='text'></td>
+			<td><input class='date' id='end-date' type='text'></td>
+			<td><button class='btn-load'>Load Chart</button></td>
+		</tr>
+	</table>
+</div>
+<div class='box-pnl'></div>
+<div class='box-chart'><div id='chartdiv'></div></div>
+<div id='progressbar'></div>
+</body>
+</html>

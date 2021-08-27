@@ -1,0 +1,62 @@
+body {
+    font-size: 12px;
+    font-family: Verdana;
+}
+#data-table {
+    border: 1px solid #ccc;
+    display: table;
+    padding: 3px;
+}
+#data-table .data-row {
+    display: table-row;
+}
+#data-table .data-cell {
+    padding: 1px 5px;
+    border: 1px dotted #ccc;
+    margin: 3px;
+    min-height: 25px;
+    min-width: 100px;
+    cursor: pointer;
+}
+#data-table .data-cell input {
+    max-width: 100px;
+}
+.data-button {
+    padding: 5px;
+}
+
+.cell-slider td {
+    width: 100px;
+    text-align: center;
+}
+
+.input-data, .output-data {
+    width: 100%;
+    border: 0;
+    font-size: 2em;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.slider {
+    height: 450px;
+    margin: 0 auto;
+ }
+
+#chart-bar {
+    width: 400px;
+    height: 500px;
+}
+.gauges {
+    width: 200px; 
+    height: 150px;
+}
+.table-layout {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+
+
+
+    

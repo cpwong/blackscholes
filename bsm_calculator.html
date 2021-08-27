@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Black-Scholes Calculator</title>	
+	<!-- External files -->	
+	<link href='http://fonts.googleapis.com/css?family=Lato:300' rel='stylesheet' type='text/css'>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js"></script>
+<!--
+    <script src='http://code.jquery.com/jquery-2.1.1.min.js'></script>
+    <script src='http://code.jquery.com/ui/1.10.4/jquery-ui.min.js'></script>
+-->
+	<!-- Local files -->	
+	<link rel='stylesheet' type='text/css' href='jquery/jquery-ui-1.10.4.custom.min.css'>
+    <script type='text/javascript' language='javascript' src='blackscholes.js'></script>
+	<script type='text/javascript' language='javascript' src='bsm_calculator.js'></script>    
+	<link rel='stylesheet' type='text/css' href='bsm_calculator.css'>
+</head>
+<body>
+<div class='wrapper'>
+	<h1>Black-Scholes Options Calculator</h1>
+    <div class='box-container table-1'>
+    <table><tbody>
+        <tr>
+            <td class='col-1'>Days to Expiration</td>
+            <td><input id='dte' name='dte'><span class='suffix'>day(s)</span></td>
+        </tr><tr>
+            <td>Strike Price<span class='prefix'>$</span></td>
+            <td><input id='strike'></td>
+        </tr><tr>
+            <td>Stock Price<span class='prefix'>$</span></td>
+            <td><input id='stock'></td>
+        </tr><tr>
+            <td>Volatility</td>
+            <td><input id='volatility'><span class='suffix'>%</span></td>
+        </tr><tr>
+            <td>Interest Rate</td>
+            <td><input id='interest'><span class='suffix'>%</span></td>
+        </tr></tbody>
+    </table>
+    </div>
+    <div class='box-container table-2'>
+    <table><tbody>
+        <tr>
+            <th colspan='2'>Premium</th>
+        </tr><tr>
+            <td class='td-1'>Call Premium</td>
+            <td><strong><div id='call-premium'></div></strong></td>
+        </tr><tr>
+            <td>Intrinsic</td>
+            <td><div id='call-intrinsic'></div></td>
+        </tr><tr>
+            <td>Extrinsic</td>
+            <td><div id='call-extrinsic'></div></td>
+        </tr><tr>
+            <td class='td-1'>Put Premium</td>
+            <td><strong><div id='put-premium'></div></strong></td>
+        </tr><tr>
+            <td>Intrinsic</td>
+            <td><div id='put-intrinsic'></div></td>
+        </tr><tr>
+            <td>Extrinsic</td>
+            <td><div id='put-extrinsic'></div></td>
+        </tr></tbody>
+    </table>
+    </div>
+    <div class='box-container table-3'>
+    <table><tbody>
+        <tr>
+            <th colspan='3' style='padding-bottom: 10px;'>Greeks</th>
+        </tr><tr>
+            <th></th><th>Call</th><th>Put</th>
+        </tr><tr>
+			<th class='td-1'>Delta</th>
+            <td><div id='call-delta'></div></td>
+            <td><div id='put-delta'></div></td>
+        </tr><tr>
+            <th class='td-1'>Theta</th>
+            <td><div id='call-theta'></div></td>
+            <td><div id='put-theta'></div></td>
+        </tr><tr>
+			<th class='td-1'>Gamma</th>
+            <td><div class='gamma'></div></td>
+            <td><div class='gamma'></div></td>
+        </tr><tr>
+            <th class='td-1'>Vega</th>
+            <td><div class='vega'></div></td>
+            <td><div class='vega'></div></td>
+        </tr></tbody>
+    </table>
+    </div>
+</div>
+</body>
+</html>
