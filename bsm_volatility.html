@@ -1,61 +1,130 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+
 <head>
-	<title>Black-Scholes IV Calculator</title>	
-	<!-- External files -->	
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js"></script>
-<!--
-    <script src='http://code.jquery.com/jquery-2.1.1.min.js'></script>
-    <script src='http://code.jquery.com/ui/1.10.4/jquery-ui.min.js'></script>
--->
-	<!-- Local files -->	
-	<link rel='stylesheet' type='text/css' href='jquery/jquery-ui-1.10.4.custom.min.css'>
-    <script type='text/javascript' language='javascript' src='blackscholes.js'></script>
-	<script type='text/javascript' language='javascript' src='bsm_volatility.js'></script>    
-	<link rel='stylesheet' type='text/css' href='bsm_volatility.css'>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
+  <!-- Bootstrap CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj"
+    crossorigin="anonymous"></script>
+  <!-- Local files -->
+  <script type='module' src='bsm_volatility.js'></script>
+
+  <title>PTT Options - Workshop Tools</title>
 </head>
+
 <body>
-	<h1>Options Implied Volatility Calculator</h1>
-    <div class='wrapper'>
-		<div class='box-1'>
-		<table class='table-1'><tbody>
-			<tr>
-				<td class='col-1'>Days to Expiration</td>
-				<td><input id='dte' name='dte'><span class='suffix'>day(s)</span></td>
-			</tr><tr>
-				<td>Strike Price<span class='prefix'>$</span></td>
-				<td><input id='strike'></td>
-			</tr><tr>
-				<td>Stock Price<span class='prefix'>$</span></td>
-				<td><input id='stock'></td>
-			</tr><tr>
-				<td>Interest Rate</td>
-				<td><input id='interest'><span class='suffix'>%</span></td>
-			</tr></tbody>
-		</table>
-		</div>
-		<div class='box-2'>
-		<table class='table-2'><tbody>
-			<tr>
-				<td class='center' colspan='2'>
-					<div id='buttonset-putcall'>
-						<label for='button-call'>Call</label>
-						<input type='radio' id='button-call' name='option-type' checked='checked'>
-						<label for='button-put'>Put</label>
-						<input type='radio' id='button-put' name='option-type'>
-					</div>
-				</td>
-			</tr><tr>
-				<td>Option Premium<span class='prefix'>($)</span></td>
-				<td class='right'><input id='premium' value=0 ></td>
-			</tr><tr>
-				<td>Implied Volatility</td>
-				<td class='right'><input id='volatility' value='0 %' readonly></td>
-			</tr><tr>
-				<td class='center' colspan='2'><button id='button-calculate'>Calculate</button></td>
-			</tr></body>
-		</table>
-		</div>
-	</div>
+  <!-- Header + Nav Bar -->
+  <div class="container">
+    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+        <svg class="bi me-2" width="40" height="32">
+          <use xlink:href="#bootstrap"></use>
+        </svg>
+        <span class="fs-4">PTT Options</span>
+      </a>
+
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li class="nav-item"><a href="bsm_calculator.html" class="nav-link">Calculator</a></li>
+        <li class="nav-item"><a href="bsm_volatility.html" class="nav-link">IV</a></li>
+        <li class="nav-item"><a href="bsm_chain_3.html" class="nav-link">Option Chain</a></li>
+        <li class="nav-item"><a href="bsm_interact.html" class="nav-link">Simulator</a></li>
+      </ul>
+    </header>
+  </div>
+  <!-- Main Content  -->
+  <div class="container">
+    <div class="text-center display-3 mb-5">Black-Scholes IV Calculator</div>
+    <div class="row justify-content-center">
+
+      <!-- Input card  -->
+      <div class="col d-flex justify-content-center mx-3 p-3 ">
+        <div class="card h-100 shadow bg-light" style="width: 380px;">
+          <div class="card-body m-3">
+            <div class="card-title mb-4 text-center display-6">Inputs</div>
+            <div class="row mb-3">
+              <label class="col-6 col-form-label text-nowrap" for="dte">Days to Expiration</label>
+              <div class="col-6">
+                <div class="input-group">
+                  <input type="number" class="form-control text-center" id="dte" name="dte" step="1" min="0" value="90">
+                  <span class="input-group-text">days</span>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-6 col-form-label text-nowrap" for="strike">Strike Price</label>
+              <div class="col-6">
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="number" class="form-control" id="strike" step="1" min="0" value="100">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-6 col-form-label text-nowrap" for="stock">Stock Price</label>
+              <div class="col-6">
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="number" class="form-control" id="stock" step="1" min="0" value="100">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-6 col-form-label text-nowrap" for="interest">Interest Rate</label>
+              <div class="col-6">
+                <div class="input-group">
+                  <input type="number" class="form-control" id="interest" step="0.01" min="0" value="0.25">
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculate card -->
+      <div class="col d-flex justify-content-center m-3 p-3">
+        <div class="card h-100 shadow bg-warning bg-opacity-10" style="width: 380px;">
+          <div class="card-body m-3">
+            <div class="row justify-content-evenly py-3">
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="radio" id="radio-call" value="call" checked>
+                  <label class="form-check-label" for="radio-call">Call</label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="radio" id="radio-put" value="put">
+                  <label class="form-check-label" for="radio-put">Put</label>
+                </div>
+              </div>
+            </div>
+            <div class="row py-3">
+              <label class="col-6 col-form-label text-nowrap" for="strike">Option Premium</label>
+              <div class="col-6">
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="number" class="form-control" id="premium" step="1" min="0" value="5">
+                </div>
+              </div>
+            </div>
+            <div class="row py-3 align-items-center">
+              <div class="col-6">Implied Volatility</div>
+              <div class="col-6 text-center fs-3" id="volatility">0 %</div>
+            </div>
+            <div class="row py-3">
+              <button type="button" class="col btn btn-primary" id="button-calculate">Calculate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+</body>
+
 </html>

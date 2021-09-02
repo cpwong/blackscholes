@@ -1,49 +1,45 @@
-// Load parameters from input form
-function updateTable() {
-    OptionBSM.time = $( '#dte' )[0].value/365;
-    OptionBSM.strike = $('#strike' )[0].value;
-    OptionBSM.stock = $('#stock' )[0].value;
-    OptionBSM.rate = $( '#interest' )[0].value/100;
-    OptionBSM.vol = $( '#volatility' )[0].value/100;
-    OptionBSM.calculate();
-    $( '#call-premium' ).text( '$' + dRound( OptionBSM.callPrice, 2));
-    $( '#call-intrinsic' ).text( '$' + dRound( OptionBSM.callInt, 2));
-    $( '#call-extrinsic' ).text( '$' + dRound( OptionBSM.callExt, 2));
-    $( '#put-premium' ).text( '$' + dRound( OptionBSM.putPrice, 2 ));
-    $( '#put-intrinsic' ).text( '$' + dRound( OptionBSM.putInt, 2 ));
-    $( '#put-extrinsic' ).text( '$' + dRound( OptionBSM.callExt, 2 ));
-    $( '#call-delta' ).text( dRound( OptionBSM.callDelta, 4 ));
-    $( '#call-theta' ).text( dRound( OptionBSM.callTheta, 4 ));
-    $( '#put-delta' ).text( dRound( OptionBSM.putDelta, 4 ));
-    $( '#put-theta' ).text( dRound( OptionBSM.putTheta, 4 ));
-    $( '.gamma' ).text( dRound( OptionBSM.gamma, 4 ));
-    $( '.vega' ).text( dRound( OptionBSM.vega, 4 ));
+import { optionBSM } from './blackscholes.js';
+
+window.onload = function initPage() {
+  const input = ['dte', 'strike', 'stock', 'interest', 'volatility'];
+  input.forEach((id) =>
+    document.getElementById(id).addEventListener('change', updatePage)
+  );
+  updatePage();
+};
+
+function updatePage() {
+  optionBSM.time = document.getElementById('dte').value / 365;
+  optionBSM.strike = document.getElementById('strike').value;
+  optionBSM.stock = document.getElementById('stock').value;
+  optionBSM.rate = document.getElementById('interest').value / 100;
+  optionBSM.vol = document.getElementById('volatility').value / 100;
+
+  optionBSM.calculate();
+
+  // Show Premiums
+  document.getElementById('call-premium').innerHTML =
+    '$ ' + optionBSM.callPrice.toFixed(2);
+  document.getElementById('call-intrinsic').innerHTML =
+    '$ ' + optionBSM.callInt.toFixed(2);
+  document.getElementById('call-extrinsic').innerHTML =
+    '$ ' + optionBSM.callExt.toFixed(2);
+  document.getElementById('put-premium').innerHTML =
+    '$ ' + optionBSM.putPrice.toFixed(2);
+  document.getElementById('put-intrinsic').innerHTML =
+    '$ ' + optionBSM.putInt.toFixed(2);
+  document.getElementById('put-extrinsic').innerHTML =
+    '$ ' + optionBSM.callExt.toFixed(2);
+
+  // Show Greeks
+  document.getElementById('call-delta').innerHTML =
+    optionBSM.callDelta.toFixed(4);
+  document.getElementById('call-theta').innerHTML =
+    optionBSM.callTheta.toFixed(4);
+  document.getElementById('put-delta').innerHTML =
+    optionBSM.putDelta.toFixed(4);
+  document.getElementById('put-theta').innerHTML =
+    optionBSM.putTheta.toFixed(4);
+  document.getElementById('gamma').innerHTML = optionBSM.gamma.toFixed(4);
+  document.getElementById('vega').innerHTML = optionBSM.vega.toFixed(4);
 }
-
-$(document).ready(function() {
-    // Set form input values to OptionBSM object defaults
-    $( '#dte' )[0].value = dRound( OptionBSM.time*365, 0 );
-    $( '#strike' )[0].value = dRound( OptionBSM.strike, 0);
-    $( '#stock' )[0].value = dRound( OptionBSM.stock, 0);
-    $( '#volatility' )[0].value = dRound( OptionBSM.vol*100, 2);
-    $( '#interest' )[0].value = dRound( OptionBSM.rate*100, 2); 
-	// Build UI
-    $( 'input' ).spinner({
-		min: 0
-	});
-	$( '#interest').spinner({
-		step: 0.01
-	});
-	$( '#volatility').spinner({
-		step: 0.1
-	});
-	$( '#stock').spinner({
-		step: 0.01,
-		numberFormat: 'n'
-	});
-	$( 'input' ).on( 'change spinstop', function() {
-        updateTable();
-	})
-    updateTable();
-});
-
