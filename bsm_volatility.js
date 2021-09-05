@@ -19,7 +19,7 @@ function updatePage() {
 
   let iv;
   let premium = document.getElementById('premium').value;
-  console.log(optionBSM);
+
   if (document.getElementById('radio-call').checked) {
     iv = calculateIV('call', premium).toFixed(2);
     console.log('Calculate IV for CALL:', iv);

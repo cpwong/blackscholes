@@ -8,11 +8,16 @@ v=Volatility
 */
 export const optionBSM = {
   // Inputs
-  stock: 100, // Stock
-  strike: 100, // Strike
-  time: 90 / 365, // Time to expiration (annualised / 365 days)
-  rate: 0.0025, // Risk-free interest rate
-  vol: 0.2, // Implied volatility
+  // stock: 100, // Stock
+  // strike: 100, // Strike
+  // time: 90 / 365, // Time to expiration (annualised / 365 days)
+  // rate: 0.0025, // Risk-free interest rate
+  // vol: 0.2, // Implied volatility
+  stock: 0, // Stock
+  strike: 0, // Strike
+  time: 0, // Time to expiration (annualised / 365 days)
+  rate: 0, // Risk-free interest rate
+  vol: 0, // Implied volatility
 
   // Outputs
   callPrice: 0,

@@ -1,6 +1,6 @@
 import { optionBSM } from './blackscholes.js';
 
-window.onload = function initPage() {
+window.onload = () => {
   const input = ['dte', 'strike', 'stock', 'interest', 'volatility'];
   input.forEach((id) =>
     document.getElementById(id).addEventListener('change', updatePage)

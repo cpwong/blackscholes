@@ -1,121 +1,179 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+
 <head>
-    <title>Options Pricing Model Simulator</title>
-    <!-- External files -->
-<!--     
-	<script src='http://code.jquery.com/jquery-2.1.3.min.js'></script>
-	<script src='http://code.jquery.com/ui/1.10.4/jquery-ui.min.js'></script>
--->
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js"></script>
-    
-	<script src='https://www.amcharts.com/lib/3/amcharts.js' type='text/javascript'></script>
-    <script src='https://www.amcharts.com/lib/3/serial.js' type='text/javascript'></script>
-    <script src='https://www.amcharts.com/lib/3/gauge.js' type='text/javascript'></script>
-    <link rel='stylesheet' type='text/css' href='https://code.jquery.com/ui/1.10.4/themes/start/jquery-ui.css'>
-    <!-- Local files -->
-    <script type='text/javascript' src='blackscholes.js'></script>
-    <script type='text/javascript' src='bsm_interact.js'></script>   
-    <link rel='stylesheet' type='text/css' href='jquery/jquery-ui-1.10.4.custom.min.css'>    
-    <link rel='stylesheet' type='text/css' href='bsm_interact.css'>
-<!--
-    <script src='amcharts/amcharts.js' type='text/javascript'></script>
-    <script src='amcharts/serial.js' type='text/javascript'></script>
-    <script src='amcharts/gauge.js' type='text/javascript'></script>
-    <script type='text/javascript' src='buttonsetv.js'></script>   
-    <script src='jquery/jquery-1.10.2.js'></script>
-    <script src='jquery/jquery-ui-1.10.4.custom.js'></script>
-    <link href='jquery/jquery-ui-1.10.4.custom.css' rel='stylesheet' type='text/css' >
-    <script src='jquery/jquery-ui-1.10.4.custom.js'></script>
-    <link href='jquery/ui-selene/jquery-ui-1.8.17.custom.css' rel='stylesheet' type='text/css' >
--->
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
+  <!-- Bootstrap CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous">
+    </script>
+  <!-- amCharts -->
+  <script src="https://www.amcharts.com/lib/3/amcharts.js"></script>
+  <script src="https://www.amcharts.com/lib/3/serial.js"></script>
+  <script src="https://www.amcharts.com/lib/3/gauge.js"></script>
+
+  <!-- Local files -->
+  <script type="module" src="bsm_interact.js"></script>
+
+  <title>PTT Options - Workshop Tools</title>
 </head>
+
 <body>
-<div class='box-left'>
-<table class='table-slider'><tbody>
-    <tr>
-        <td ></td>
-        <td>$150</td>
-        <td>365 days</td>
-        <td>100%</td>
-    </tr>
-    <tr>
-        <td><div id='box-strike-buttons'>
-            <input type='radio' id='btn-1' name='btn-strike' value='150'/><label for='btn-1'>$150</label>
-            <input type='radio' id='btn-2' name='btn-strike' value='140'/><label for='btn-2'>$140</label>
-            <input type='radio' id='btn-3' name='btn-strike' value='130'/><label for='btn-3'>$130</label>
-            <input type='radio' id='btn-4' name='btn-strike' value='120'/><label for='btn-4'>$120</label>
-            <input type='radio' id='btn-5' name='btn-strike' value='110'/><label for='btn-5'>$110</label>
-            <input type='radio' id='btn-6' name='btn-strike' value='100' checked='checked' /><label for='btn-6'>$100</label>
-            <input type='radio' id='btn-7' name='btn-strike' value='90'/><label for='btn-7'>$90</label>
-            <input type='radio' id='btn-8' name='btn-strike' value='80'/><label for='btn-8'>$80</label>
-            <input type='radio' id='btn-9' name='btn-strike' value='70'/><label for='btn-9'>$70</label>
-            <input type='radio' id='btn-10' name='btn-strike' value='60'/><label for='btn-10'>$60</label>
-            <input type='radio' id='btn-11' name='btn-strike' value='50'/><label for='btn-11'>$50</label>
-        </div></td>
-        <td><div class='slider' id='slider-stock'></div></td>
-        <td><div class='slider' id='slider-dte'></div></td>
-        <td><div class='slider' id='slider-vol'></div></td>
-    </tr>
-        <tr>
-        <td></td>
-        <td>$50</td>
-        <td>1 day</td>
-        <td>0%</td>
-    </tr>
-        <tr>
-        <td><span id='strike'>$100</span><br>Strike</td>
-        <td>$<div class='input-data'><input id='stock' type='text'></div><br>Stock</td>
-        <td><div class='input-data'><input id='dte' type='text'></div>Days To Expire</td>
-        <td><div class='input-data'><input id='vol' type='text'></div>%<br>Volatility</td>
-    </tr>
-</tbody></table>
-</div>
-<div class='box-middle'>
-  	<div class='box-buttons'>
-        <div id='buttons'>
-            <input type='radio' id='button-call' name='option-type' checked='checked'>
-            <label for='button-call'>Call</label>
-            <input type='radio' id='button-put' name='option-type'>
-            <label for='button-put'>Put</label>
+  <!-- Header + Nav Bar -->
+  <div class="container">
+    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+        <svg class="bi me-2" width="40" height="32">
+          <use xlink:href="#bootstrap"></use>
+        </svg>
+        <span class="fs-4">PTT Options</span>
+      </a>
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="bsm_calculator.html" class="nav-link">Calculator</a></li>
+        <li class="nav-item"><a href="bsm_volatility.html" class="nav-link">IV</a></li>
+        <li class="nav-item"><a href="bsm_chain_3.html" class="nav-link">Option Chain</a></li>
+        <li class="nav-item"><a href="bsm_interact.html" class="nav-link active" aria-current="page">Interactive
+            Model</a></li>
+      </ul>
+    </header>
+  </div>
+  <!-- Main Content -->
+  <div class="container">
+    <div class="text-center display-3 mb-5">Black-Scholes Options Calculator</div>
+    <div class="row">
+      <!-- Configuration Panel -->
+      <div class="col" id="config-panel">
+        <div class="row justify-content-center mb-3">
+          <div class="card bg-light shadow mb-3" style="width: 400px;">
+            <div class="card-body m-3">
+              <div class="row">
+                <div class="col-7">
+                  <label for="slider_strike" class="form-label">Strike Price</label>
+                  <input type="range" class="form-range" id="slider_strike" min="80" max="120" step="5" id="strike"
+                    value="100">
+                </div>
+                <div class="col pt-3">
+                  <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="number" class="form-control" min="80" max="120" step="5" id="strike" step="1" min="0"
+                      value="100">
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-7">
+                  <label for="slider_stock" class="form-label">Stock Price</label>
+                  <input type="range" class="form-range" id="slider_stock" min="80" max="120" step="1" value="100">
+                </div>
+                <div class="col pt-3">
+                  <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="number" class="form-control" id="stock" min="80" max="120" step="1" value="100">
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-7">
+                  <label for="slider_dte" class="form-label">Days to Expiration (DTE)</label>
+                  <input type="range" class="form-range" id="slider_dte" min="0" max="200" step="1" value="90">
+                </div>
+                <div class="col pt-3">
+                  <div class="input-group">
+                    <input type="number" class="form-control text-center" id="dte" name="dte" min="0" max="200" step="1"
+                      value="90">
+                    <span class="input-group-text">days</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-7">
+                  <label for="slider_volatility" class="form-label">Implied Volatilty (IV)</label>
+                  <input type="range" class="form-range" id="slider_volatility" min="0" max="100" step="1" value="20">
+                </div>
+                <div class="col pt-3">
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="volatility" min="0" max="100" step="1" value="20">
+                    <span class="input-group-text">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </div>
-	<div class='box-chart'>
-    	<div id='chart-bar'></div>
-	 	<div class='box-table'>
-        <table class='table-body'>
-            <tr>
-                <th></th>
-                <th>Call</th>
-                <th>Put</th>
-            </tr>
-            <tr>
-                <th class='row-heading'>Premium</th>
-                <td class='output-data' id='call'></td>
-                <td class='output-data' id='put'></td>
-            </tr>
-            <tr>
-                <th class='row-heading'>Intrinsic</th>
-                <td class='output-data' id='call-int'></td>
-                <td class='output-data' id='put-int'></td>
-            </tr>
-            <tr>
-                <th class='row-heading'>Extrinsic</th>
-                <td class='output-data' id='call-ext'></td>
-                <td class='output-data' id='put-ext'></td>           
-            </tr>
-        </table>
+      </div>
+      <!-- Option Premiums Bar Charts -->
+      <div class="col" id="chart-panel">
+        <div class="row mx-auto">
+          <div class="col">
+            <div id="chart-bar" style="width: 375px; height: 400px;">Chart Bar</div>
+          </div>
         </div>
+        <div class="row mx-auto w-75">
+          <div class="col">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th class="text-end" scope="col">Call</th>
+                  <th class="text-end" scope="col">Put</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="table-primary">
+                  <th scope="row">Intrinsic</th>
+                  <td class="text-end" id="call-int"></td>
+                  <td class="text-end" id="put-int"></td>
+                </tr>
+                <tr class="table-warning">
+                  <th scope="row">Extrinsic</th>
+                  <td class="text-end" id="call-ext"></td>
+                  <td class="text-end" id="put-ext"></td>
+                </tr>
+                <tr">
+                  <th scope="row">Premium</th>
+                  <td class="text-end" id="call"></td>
+                  <td class="text-end" id="put"></td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Gauge Panel -->
+      <div class="col" id="gauge-panel">
+        <div class="row justify-content-center mb-3">
+          <div class="col-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radio" id="radio-call" value="call" checked>
+              <label class="form-check-label" for="radio-call">Call</label>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radio" id="radio-put" value="put">
+              <label class="form-check-label" for="radio-put">Put</label>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center mb-3">
+          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-delta"></div>
+          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-theta"></div>
+        </div>
+        <div class="row justify-content-center mb-3">
+          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-gamma"></div>
+          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-vega"></div>
+        </div>
+      </div>
     </div>
-</div>
-<div class='box-right'>    
-    <div class='box-gauge'><div class='gauge' id='gauge-delta'></div></div>
-    <div class='box-gauge'><div class='gauge' id='gauge-theta'></div></div>
-    <div class='box-gauge'><div class='gauge' id='gauge-gamma'></div></div>
-    <div class='box-gauge'><div class='gauge' id='gauge-vega'></div></div>
-</div>
+
+  </div>
+  </div>
 </body>
+
 </html>
-  
-   
