@@ -13,10 +13,12 @@
     integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous">
     </script>
   <!-- amCharts -->
-  <script src="https://www.amcharts.com/lib/3/amcharts.js"></script>
+  <!-- <script src="https://www.amcharts.com/lib/3/amcharts.js"></script>
   <script src="https://www.amcharts.com/lib/3/serial.js"></script>
-  <script src="https://www.amcharts.com/lib/3/gauge.js"></script>
-
+  <script src="https://www.amcharts.com/lib/3/gauge.js"></script> -->
+  <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
   <!-- Local files -->
   <script type="module" src="bsm_interact.js"></script>
 
@@ -50,43 +52,40 @@
       <!-- Configuration Panel -->
       <div class="col" id="config-panel">
         <div class="row justify-content-center mb-3">
-          <div class="card bg-light shadow mb-3" style="width: 400px;">
-            <div class="card-body m-3">
+          <div class="card bg-light shadow mb-3" style="width: 420px;">
+            <div class="card-body m-2">
               <div class="row">
                 <div class="col-7">
                   <label for="slider_strike" class="form-label">Strike Price</label>
-                  <input type="range" class="form-range" id="slider_strike" min="80" max="120" step="5" id="strike"
-                    value="100">
+                  <input type="range" class="form-range" id="slider_strike">
                 </div>
                 <div class="col pt-3">
                   <div class="input-group">
                     <span class="input-group-text">$</span>
-                    <input type="number" class="form-control" min="80" max="120" step="5" id="strike" step="1" min="0"
-                      value="100">
+                    <input type="number" class="form-control" id="strike">
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-7">
                   <label for="slider_stock" class="form-label">Stock Price</label>
-                  <input type="range" class="form-range" id="slider_stock" min="80" max="120" step="1" value="100">
+                  <input type="range" class="form-range" id="slider_stock">
                 </div>
                 <div class="col pt-3">
                   <div class="input-group">
                     <span class="input-group-text">$</span>
-                    <input type="number" class="form-control" id="stock" min="80" max="120" step="1" value="100">
+                    <input type="number" class="form-control" id="stock">
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-7">
                   <label for="slider_dte" class="form-label">Days to Expiration (DTE)</label>
-                  <input type="range" class="form-range" id="slider_dte" min="0" max="200" step="1" value="90">
+                  <input type="range" class="form-range" id="slider_dte">
                 </div>
                 <div class="col pt-3">
                   <div class="input-group">
-                    <input type="number" class="form-control text-center" id="dte" name="dte" min="0" max="200" step="1"
-                      value="90">
+                    <input type="number" class="form-control" id="dte" name="dte">
                     <span class="input-group-text">days</span>
                   </div>
                 </div>
@@ -94,11 +93,11 @@
               <div class="row">
                 <div class="col-7">
                   <label for="slider_volatility" class="form-label">Implied Volatilty (IV)</label>
-                  <input type="range" class="form-range" id="slider_volatility" min="0" max="100" step="1" value="20">
+                  <input type="range" class="form-range" id="slider_volatility">
                 </div>
                 <div class="col pt-3">
                   <div class="input-group">
-                    <input type="number" class="form-control" id="volatility" min="0" max="100" step="1" value="20">
+                    <input type="number" class="form-control" id="volatility" name="volatility">
                     <span class="input-group-text">%</span>
                   </div>
                 </div>
@@ -111,7 +110,7 @@
       <div class="col" id="chart-panel">
         <div class="row mx-auto">
           <div class="col">
-            <div id="chart-bar" style="width: 375px; height: 400px;">Chart Bar</div>
+            <div id="chartdiv" style="width: 375px; height: 400px;"></div>
           </div>
         </div>
         <div class="row mx-auto w-75">
@@ -162,17 +161,20 @@
           </div>
         </div>
         <div class="row justify-content-center mb-3">
-          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-delta"></div>
-          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-theta"></div>
+          <div class="gauge" style="width: 200px; height: 200px;" id="gauge-delta"></div>
+          <div class="gauge" style="width: 200px; height: 200px;" id="gauge-theta"></div>
         </div>
         <div class="row justify-content-center mb-3">
-          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-gamma"></div>
-          <div class="gauge" style="width: 200px; height: 150px;" id="gauge-vega"></div>
+          <div class="gauge" style="width: 200px; height: 200px;" id="gauge-gamma"></div>
+          <div class="gauge" style="width: 200px; height: 200px;" id="gauge-vega"></div>
         </div>
+        <div class="fs-6 text-center fw-light">Charts powered by <a href="https://www.amcharts.com"
+            target="_blank">amCharts</a>
+        </div>
+        <link </div>
       </div>
-    </div>
 
-  </div>
+    </div>
   </div>
 </body>
 

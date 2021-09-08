@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>amCharts 4</title>
+
+  <script src="//www.amcharts.com/lib/4/core.js"></script>
+  <script src="//www.amcharts.com/lib/4/charts.js"></script>
+  <script src="//www.amcharts.com/lib/4/maps.js"></script>
+
+  <script>
+    am4core.ready(function () {
+      let chart = am4core.createFromConfig({
+        "type": "GaugeChart",
+        "xAxes": [{
+          "type": "ValueAxis",
+          "axisRanges": {
+            "values": [{
+              "type": "ValueAxisDataItem",
+              "value": 0,
+              "endValue": 50,
+              "axisFill": {
+                "type": "AxisFillCircular",
+                "fill": "#ea4335",
+                "fillOpacity": 1
+              }
+            }, {
+              "type": "ValueAxisDataItem",
+              "value": 50,
+              "endValue": 100,
+              "axisFill": {
+                "type": "AxisFillCircular",
+                "fill": "#34A853",
+                "fillOpacity": 1
+              }
+            }],
+            "template": {
+              "type": "ValueAxisDataItem"
+            }
+          },
+          "strictMinMax": true,
+          "min": 0,
+          "max": 100,
+          "dataSource": {
+            "type": "DataSource"
+          }
+        }],
+        "titles": {
+          "template": {
+            "type": "Label",
+            "showOnInit": false,
+            "visible": false,
+            "text": "Delta"
+          }
+        },
+        "hands": {
+          "values": [{
+            "type": "ClockHand",
+            "id": "h1",
+            "value": 40,
+            "startWidth": 10,
+            "pin": {
+              "type": "Circle",
+              "disabled": true
+            },
+            "innerRadius": "30%",
+            "hand": {
+              "type": "Trapezoid"
+            },
+            "endWidth": 1
+          }],
+          "template": {
+            "type": "ClockHand",
+            "value": 40,
+            "endWidth": 5
+          }
+        },
+        "dataSource": {
+          "type": "DataSource"
+        },
+        "startAngle": -225,
+        "radius": "100%",
+        "innerRadius": "70%",
+        "endAngle": 45,
+        "strokeWidth": 2,
+        "strokeOpacity": 0.3
+      },
+        document.getElementById('chartdiv')
+      );
+
+      let el = document.getElementById('slider');
+      //el.addEventListener('change', () => console.log(el.value));
+      el.addEventListener('change', () => {
+        console.log(el.value);
+        chart.hands.getIndex(0).showValue(el.value, 1000, am4core.ease.cubicOut);
+        chart.invalidateRawData();
+      })
+    });
+  </script>
+</head>
+
+<body>
+  <div id="chartdiv" style="width:100%; height:500px;"></div>
+  <input id="slider" type="range" name="slider">
+</body>
+
+</html>
