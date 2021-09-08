@@ -128,10 +128,7 @@ window.onload = () => {
       .addEventListener('input', () => updatePage('slider_' + el));
   }
   document
-    .getElementById('radio-call')
-    .addEventListener('change', () => updateGauges());
-  document
-    .getElementById('radio-put')
+    .getElementById('check-call')
     .addEventListener('change', () => updateGauges());
 
   // Configure Inputs
@@ -165,7 +162,7 @@ function updateCharts() {
 
 function updateGauges() {
   let isCall = false;
-  if (document.getElementById('radio-call').checked) {
+  if (document.getElementById('check-call').checked) {
     isCall = true;
   }
   // gaugeDelta.hands.getIndex(0).value = isCall

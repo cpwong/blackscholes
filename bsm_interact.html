@@ -13,14 +13,12 @@
     integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous">
     </script>
   <!-- amCharts -->
-  <!-- <script src="https://www.amcharts.com/lib/3/amcharts.js"></script>
-  <script src="https://www.amcharts.com/lib/3/serial.js"></script>
-  <script src="https://www.amcharts.com/lib/3/gauge.js"></script> -->
   <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
   <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
   <script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
   <!-- Local files -->
-  <script type="module" src="bsm_interact.js"></script>
+  <script src="bsm_interact.js" type="module"></script>
+  <link href="css/onoffswitch.css" rel="stylesheet">
 
   <title>PTT Options - Workshop Tools</title>
 </head>
@@ -146,25 +144,24 @@
       </div>
       <!-- Gauge Panel -->
       <div class="col" id="gauge-panel">
-        <div class="row justify-content-center mb-3">
-          <div class="col-3">
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="radio" id="radio-call" value="call" checked>
-              <label class="form-check-label" for="radio-call">Call</label>
-            </div>
-          </div>
-          <div class="col-3">
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="radio" id="radio-put" value="put">
-              <label class="form-check-label" for="radio-put">Put</label>
-            </div>
+        <div class="row justify-content-center">
+          <!-- <div class="col-3 form-check">
+            <input class="form-check-input" type="checkbox" id="check-call" value="" checked>
+            <label class="form-check-label" for="check-call">Call</label>
+          </div> -->
+          <div class="col-6 onoffswitch">
+            <input class="onoffswitch-checkbox" type="checkbox" id="check-call" name="onoffswitch" tabindex="" checked>
+            <label class="onoffswitch-label" for="check-call">
+              <span class="onoffswitch-inner"></span>
+              <span class="onoffswitch-switch"></span>
+            </label>
           </div>
         </div>
-        <div class="row justify-content-center mb-3">
+        <div class="row justify-content-center">
           <div class="gauge" style="width: 200px; height: 200px;" id="gauge-delta"></div>
           <div class="gauge" style="width: 200px; height: 200px;" id="gauge-theta"></div>
         </div>
-        <div class="row justify-content-center mb-3">
+        <div class="row justify-content-center mb-5">
           <div class="gauge" style="width: 200px; height: 200px;" id="gauge-gamma"></div>
           <div class="gauge" style="width: 200px; height: 200px;" id="gauge-vega"></div>
         </div>
