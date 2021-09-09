@@ -1,6 +1,4 @@
 import { optionBSM } from './blackscholes.js';
-// import * as am4core from './node_modules/@amcharts/amcharts4/core';
-// import * as am4charts from './node_modules/@amcharts/amcharts4/charts';
 
 am4core.useTheme(am4themes_animated);
 am4core.addLicense('ch-custom-attribution');
@@ -103,7 +101,6 @@ function createGauge(chart, id, title) {
     range1.endValue = ev.target.value;
     range2.value = ev.target.value;
     valueLabel.text = axis.positionToValue(hand.currentPosition).toFixed(1);
-    //axis.invalidate();
   });
 
   return chart;
@@ -118,10 +115,11 @@ window.onload = () => {
   let collection = document
     .getElementById('config-panel')
     .getElementsByTagName('INPUT');
+  console.log(collection);
   for (let el of collection) {
     el.addEventListener('change', () => updatePage(el.id));
   }
-  let sliders = ['strike', 'stock', 'dte', 'volatility'];
+  let sliders = ['stock', 'dte', 'volatility'];
   for (let el of sliders) {
     document
       .getElementById('slider_' + el)
@@ -139,8 +137,6 @@ window.onload = () => {
     el.step = step;
     el.value = value;
   }
-  setInput('slider_strike', 80, 120, 5, 100);
-  setInput('strike', 80, 120, 5, 100);
   setInput('slider_stock', 80, 120, 1, 100);
   setInput('stock', 80, 120, 1, 100);
   setInput('slider_dte', 1, 180, 1, 90);
@@ -149,8 +145,6 @@ window.onload = () => {
   setInput('volatility', 0, 100, 1, 20);
 
   updatePage();
-  //updateCharts();
-  //updateGauges();
 };
 function updateCharts() {
   barChart.data[0].int = optionBSM.callInt.toFixed(2);
@@ -165,14 +159,6 @@ function updateGauges() {
   if (document.getElementById('check-call').checked) {
     isCall = true;
   }
-  // gaugeDelta.hands.getIndex(0).value = isCall
-  //   ? optionBSM.callDelta * 100
-  //   : optionBSM.putDelta * -100;
-  // gaugeTheta.hands.getIndex(0).value = isCall
-  //   ? optionBSM.callTheta * -100
-  //   : optionBSM.putTheta * -100;
-  // gaugeGamma.hands.getIndex(0).value = optionBSM.gamma * 100;
-  // gaugeVega.hands.getIndex(0).value = optionBSM.vega * 100;
   let anima1 = new am4core.Animation(
     gaugeDelta.hands.getIndex(0),
     {
@@ -214,10 +200,6 @@ function updateGauges() {
 function updatePage(el_id) {
   // Sync slider and range UI parameter inputs
   switch (el_id) {
-    case 'slider_strike':
-      document.getElementById('strike').value =
-        document.getElementById(el_id).value;
-      break;
     case 'slider_stock':
       document.getElementById('stock').value =
         document.getElementById(el_id).value;
@@ -228,10 +210,6 @@ function updatePage(el_id) {
       break;
     case 'slider_volatility':
       document.getElementById('volatility').value =
-        document.getElementById(el_id).value;
-      break;
-    case 'strike':
-      document.getElementById('slider_strike').value =
         document.getElementById(el_id).value;
       break;
     case 'stock':
@@ -246,10 +224,31 @@ function updatePage(el_id) {
       document.getElementById('slider_volatility').value =
         document.getElementById(el_id).value;
       break;
+    case 'strike1':
+      optionBSM.strike = 80;
+      break;
+    case 'strike2':
+      optionBSM.strike = 85;
+      break;
+    case 'strike3':
+      optionBSM.strike = 90;
+      break;
+    case 'strike4':
+      optionBSM.strike = 100;
+      break;
+    case 'strike5':
+      optionBSM.strike = 110;
+      break;
+    case 'strike6':
+      optionBSM.strike = 115;
+      break;
+    case 'strike7':
+      optionBSM.strike = 120;
+      break;
   }
   // Read input parameters
+  optionBSM.strike == 0 ? (optionBSM.strike = 100) : 0;
   optionBSM.time = document.getElementById('dte').value / 365;
-  optionBSM.strike = document.getElementById('strike').value;
   optionBSM.stock = document.getElementById('stock').value;
   optionBSM.vol = document.getElementById('volatility').value / 100;
   optionBSM.calculate();
