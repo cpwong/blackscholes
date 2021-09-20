@@ -19,15 +19,28 @@
   <!-- Local files -->
   <script src="bsm_interact.js" type="module"></script>
   <link href="css/onoffswitch.css" rel="stylesheet">
+  <!-- <link href="css/blackscholes.min.css" rel="stylesheet"> -->
   <style>
     input[type='range'][id='slider_stock'] {
       width: 250px;
       position: relative;
       right: 100px;
-      top: 150px;
+      top: 160px;
       transform: rotate(270deg);
       -moz-transform: rotate(270deg);
       /*do same for other browsers if required*/
+    }
+
+    /* Remove number spinner from <input type="number"> tags */
+    /* Chrome, Safari, Edge, Opera */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Firefox */
+    input[type=number] {
+      -moz-appearance: textfield;
     }
   </style>
 
@@ -59,14 +72,16 @@
     <div class="text-center display-3 mb-5">Black-Scholes Options Calculator</div>
     <div class="row">
       <!-- Configuration Panel -->
-      <div class="col bg-light shadow mb-5 p-5" id="config-panel" style="width: 450px; height: 630px">
-        <div class="row justify-content-center mb-2">
+      <div class="col bg-light shadow mb-5 p-5" id="config-panel" style="width: 450px">
+        <div class="row mb-2">
           <div class="col-4">
-            <div class="row justify-content-center mb-3">
-              <div class="col h5 text-center">Strike Prices</div>
+            <div class="row">
+              <div class="col mb-3 text-center">
+                <h5>Strike Price</h5>
+              </div>
             </div>
-            <div class="row justify-content-center mb-3">
-              <div class="col-6">
+            <div class="row">
+              <div class="col-6 mx-auto">
                 <div class="btn-group-vertical" id="strike-buttons">
                   <input type="radio" class="btn-check" name="btnradio" id="strike7" autocomplete="off">
                   <label class="btn btn-outline-primary" for="strike7">120</label>
@@ -89,32 +104,42 @@
           <div class="col-3">
             <input type="range" class="form-range" id="slider_stock">
           </div>
-          <div class="col-5 pb-3">
-            <div class="col h5 mb-3">Stock Price</div>
+          <div class="col-5 align-self-center mb-3">
+            <div class="mb-3">
+              <h5>Stock Price</h5>
+            </div>
             <div class="input-group">
               <span class="input-group-text">$</span>
-              <input type="number" class="form-control" id="stock">
+              <input type="number" class="form-control fs-1" id="stock">
             </div>
           </div>
         </div>
-        <div class="row justify-content-center mb-2">
-          <label for="slider_dte" class="form-label h5">Days to Expiration (DTE)</label>
-          <input type="range" class="form-range" id="slider_dte">
+        <div class="row mb-2 mt-4">
+          <div class="col">
+            <label for="slider_dte" class="form-label">
+              <h5>Days to Expiration (DTE)</h5>
+            </label>
+            <input type="range" class="form-range" id="slider_dte">
+          </div>
         </div>
-        <div class="row justify-content-end mb-3">
-          <div class="col-5">
+        <div class="row justify-content-end">
+          <div class="col-4">
             <div class="input-group">
               <input type="number" class="form-control" id="dte" name="dte">
               <span class="input-group-text">days</span>
             </div>
           </div>
         </div>
-        <div class="row justify-content-center mb-2">
-          <label for="slider_volatility" class="form-label h5">Implied Volatilty (IV)</label>
-          <input type="range" class="form-range" id="slider_volatility">
+        <div class="row mb-2">
+          <div class="col">
+            <label for="slider_volatility" class="form-label">
+              <h5>Implied Volatilty (IV)</h5>
+            </label>
+            <input type="range" class="form-range" id="slider_volatility">
+          </div>
         </div>
-        <div class="row justify-content-end mb-3">
-          <div class="col-5">
+        <div class="row justify-content-end">
+          <div class="col-4">
             <div class="input-group">
               <input type="number" class="form-control" id="volatility" name="volatility">
               <span class="input-group-text">%</span>

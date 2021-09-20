@@ -1,5 +1,23 @@
 {
   "dependencies": {
-    "@amcharts/amcharts4": "^4.10.22"
-  }
+    "@amcharts/amcharts4": "^4.10.22",
+    "bootstrap": "^5.1.1"
+  },
+  "name": "blackscholes",
+  "description": "Black-Scholes options pricing model (BSM)",
+  "version": "1.0.0",
+  "main": "blackscholes.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cpwong/blackscholes.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cpwong/blackscholes/issues"
+  },
+  "homepage": "https://github.com/cpwong/blackscholes#readme"
 }
