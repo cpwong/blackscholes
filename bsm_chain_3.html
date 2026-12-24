@@ -5,81 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Option Chain | PTT Options</title>
   <link rel="stylesheet" href="vendor/bootstrap-5.1.0/bootstrap.min.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script type="module" src="workshop.js"></script>
   <link rel="stylesheet" href="bsm_chain_3.css">
   <script type="module" src="bsm_chain_3.js"></script>
 </head>
 <body>
-  <header class="container">
-    <nav class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 mb-4 border-bottom" aria-label="Workshop tools">
-      <a class="fs-4 text-dark text-decoration-none" href="index.html">PTT Options</a>
-      <ul class="nav nav-pills">
-        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="bsm_calculator.html">Calculator</a></li>
-        <li class="nav-item"><a class="nav-link" href="bsm_volatility.html">IV</a></li>
-        <li class="nav-item"><a class="nav-link active" href="bsm_chain_3.html" aria-current="page">Option Chain</a></li>
-        <li class="nav-item"><a class="nav-link" href="bsm_interact.html">Simulator</a></li>
+  <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="workshop-nav workshop-shell" aria-label="Workshop tools">
+      <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true"><span></span><span></span><span></span></span>PTT Options</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="workshop-links">Tools</button>
+      <ul class="site-links" id="workshop-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bsm_calculator.html">Calculator</a></li>
+        <li><a href="bsm_volatility.html">Implied Volatility</a></li>
+        <li><a href="bsm_chain_3.html" aria-current="page">Option Chain</a></li>
+        <li><a href="bsm_interact.html">Simulator</a></li>
       </ul>
     </nav>
   </header>
-  <main class="container pb-4">
-    <h1 class="mb-3">Option Chain</h1>
-    <p class="text-muted">Theoretical prices use a 0.25% annual interest rate.</p>
-
-    <form id="chain-form" class="row g-3 align-items-end mb-4">
-      <div class="col-6 col-lg">
-        <label class="form-label" for="current-date">Valuation date</label>
-        <input class="form-control" type="date" id="current-date" required>
-      </div>
-      <div class="col-6 col-lg">
-        <label class="form-label" for="expiry-date">First expiration</label>
-        <input class="form-control" type="date" id="expiry-date" required>
-      </div>
-      <div class="col-6 col-lg">
-        <label class="form-label" for="stock-price">Stock price ($)</label>
-        <input class="form-control" type="number" id="stock-price" min="0.01" step="0.01" value="100" required>
-      </div>
-      <div class="col-6 col-lg">
-        <label class="form-label" for="volatility">Volatility (%)</label>
-        <input class="form-control" type="number" id="volatility" min="0" step="any" value="20" required>
-      </div>
-      <div class="col-12 col-lg-auto">
-        <button class="btn btn-primary" type="submit">Update chain</button>
-      </div>
-    </form>
-
-    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-2">
-      <div>
-        <label class="form-label" for="expiration-offset">Expiration</label>
-        <select id="expiration-offset" class="form-select">
-          <option value="0">Front month</option>
-          <option value="30">Front month + 30 days</option>
-          <option value="60">Front month + 60 days</option>
-        </select>
-      </div>
-      <p id="expiration-summary" class="text-muted mb-1" aria-live="polite"></p>
+  <main id="main-content" tabindex="-1" class="workshop-shell page-main">
+    <div class="page-intro">
+      <h1>Option Chain</h1>
+      <p>Compare theoretical call and put premiums around the current stock price.</p>
     </div>
 
-    <div class="table-responsive" tabindex="0" role="region" aria-label="Theoretical option prices and Greeks">
-      <table id="option-chain" class="table table-sm table-striped table-hover text-end align-middle">
-        <thead class="table-light">
-          <tr>
-            <th colspan="3" scope="colgroup" class="text-center">Call</th>
-            <th rowspan="2" scope="col" class="strike-column">Strike ($)</th>
-            <th colspan="3" scope="colgroup" class="text-center">Put</th>
-            <th rowspan="2" scope="col">Gamma</th>
-            <th rowspan="2" scope="col">Vega</th>
-          </tr>
-          <tr>
-            <th scope="col">Premium ($)</th>
-            <th scope="col">Delta</th>
-            <th scope="col">Theta</th>
-            <th scope="col">Premium ($)</th>
-            <th scope="col">Delta</th>
-            <th scope="col">Theta</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+    <div class="tool-layout chain-layout">
+      <form id="chain-form" class="panel" novalidate aria-labelledby="chain-inputs">
+        <h2 class="panel-heading" id="chain-inputs">Chain inputs</h2>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="stock-price">Stock price ($)</label>
+            <input type="number" inputmode="decimal" id="stock-price" min="0.01" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="volatility">Annual volatility (%)</label>
+            <input type="number" inputmode="decimal" id="volatility" min="0" step="any" required>
+          </div>
+          <div class="field field-wide">
+            <label for="expiry-date">First expiration</label>
+            <input type="date" id="expiry-date" required>
+          </div>
+        </div>
+
+        <details class="disclosure">
+          <summary>Model assumptions</summary>
+          <div class="disclosure-body field">
+            <label for="current-date">Valuation date</label>
+            <input type="date" id="current-date" required>
+            <p class="help-text mt-2">Theoretical prices use an annual interest rate of <span id="chain-rate"></span>.</p>
+          </div>
+        </details>
+
+        <button class="button button-primary form-apply" type="submit">Update chain</button>
+      </form>
+
+      <section class="panel result-panel chain-results" aria-labelledby="chain-results">
+        <h2 class="panel-heading" id="chain-results" tabindex="-1">Strike comparison</h2>
+        <div class="chain-toolbar">
+          <div class="field">
+            <label for="expiration-offset">Expiration</label>
+            <select id="expiration-offset">
+              <option value="0">First expiration</option>
+              <option value="30">First expiration + 30 days</option>
+              <option value="60">First expiration + 60 days</option>
+            </select>
+          </div>
+          <p id="expiration-summary" class="help-text" aria-live="polite"></p>
+        </div>
+
+        <p id="chain-feedback" class="chain-feedback" role="status" hidden></p>
+        <div class="table-responsive chain-table-scroll" tabindex="0" role="region" aria-label="Theoretical option prices">
+          <table id="option-chain" class="chain-table">
+            <thead>
+              <tr>
+                <th scope="col">Call ($)</th>
+                <th scope="col" data-greek hidden>Call delta</th>
+                <th scope="col" data-greek hidden>Call theta</th>
+                <th scope="col" class="strike-column">Strike ($)</th>
+                <th scope="col">Put ($)</th>
+                <th scope="col" data-greek hidden>Put delta</th>
+                <th scope="col" data-greek hidden>Put theta</th>
+                <th scope="col" data-greek hidden>Gamma</th>
+                <th scope="col" data-greek hidden>Vega</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="chain-actions">
+          <button id="show-strikes" class="button button-secondary" type="button" aria-controls="option-chain" aria-expanded="false">Show all 41 strikes</button>
+          <button id="show-chain-greeks" class="button button-secondary" type="button" aria-controls="option-chain" aria-expanded="false">Show Greeks</button>
+          <button id="jump-to-strike" class="button button-secondary" type="button" hidden>Jump to closest strike</button>
+        </div>
+        <p class="help-text mt-2" id="chain-units" hidden>Scroll for more columns. Theta is per day. Vega is per percentage point of volatility.</p>
+      </section>
     </div>
   </main>
 </body>

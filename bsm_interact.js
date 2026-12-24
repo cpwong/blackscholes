@@ -1,72 +1,80 @@
-import { optionBSM } from './blackscholes.js';
+import { priceOptions } from './blackscholes.js';
+import { DEFAULT_SCENARIO, formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
 
 const form = document.getElementById('simulator-inputs');
 const strike = document.getElementById('strike');
 const useCall = document.getElementById('button-call');
-const pairs = ['stock', 'dte', 'vol'].map((id) => ({
-  input: document.getElementById(id),
-  slider: document.getElementById('slider-' + id),
-}));
-
+const fields = pricingFields({ stock: 'stock', days: 'dte', volatility: 'vol' });
+const inputs = Object.values(fields);
 const chart = document.querySelector('.premium-chart');
 const chartTracks = chart.querySelectorAll('.chart-track');
-const options = ['call', 'put'];
-const components = { int: 'Int', ext: 'Ext' };
 
-function updatePage() {
-  const [stock, days, volatility] = pairs.map(({ input }) => input.valueAsNumber);
-  Object.assign(optionBSM, { stock, strike: Number(strike.value), time: days / 365, vol: volatility / 100 });
-  optionBSM.calculate();
+strike.value = DEFAULT_SCENARIO.strike;
 
-  const left = Math.min(0, optionBSM.callExt, optionBSM.putExt);
-  const right = Math.max(optionBSM.callInt, optionBSM.putInt, optionBSM.callPrice, optionBSM.putPrice);
+function updateChart(prices) {
+  chart.hidden = !prices;
+  if (!prices) return;
+
+  const { call, put } = prices;
+  const left = Math.min(0, call.extrinsic, put.extrinsic);
+  const right = Math.max(call.intrinsic, put.intrinsic, call.premium, put.premium);
   const span = (right - left) || 1;
   for (const track of chartTracks) track.style.setProperty('--zero', (-left / span) * 100 + '%');
 
-  for (const type of options) {
-    document.getElementById(type).textContent = optionBSM[type + 'Price'].toFixed(2);
-    for (const [suffix, property] of Object.entries(components)) {
-      const id = type + '-' + suffix;
-      const value = optionBSM[type + property];
-      document.getElementById(id).textContent = value.toFixed(2);
+  for (const type of ['call', 'put']) {
+    const { intrinsic, extrinsic } = prices[type];
+    const intrinsicSegment = document.getElementById('chart-' + type + '-int');
+    const extrinsicSegment = document.getElementById('chart-' + type + '-ext');
+    const extrinsicStart = extrinsic < 0 ? extrinsic : intrinsic;
 
-      const segment = document.getElementById('chart-' + id);
-      const start = suffix === 'int' ? 0 : (value < 0 ? value : optionBSM[type + 'Int']);
-      segment.style.left = ((start - left) / span) * 100 + '%';
-      segment.style.width = (Math.abs(value) / span) * 100 + '%';
-    }
-  }
-
-  const type = useCall.checked ? 'call' : 'put';
-  const greeks = {
-    delta: optionBSM[type + 'Delta'],
-    theta: optionBSM[type + 'Theta'],
-    gamma: optionBSM.gamma,
-    vega: optionBSM.vega,
-  };
-  for (const [key, value] of Object.entries(greeks)) {
-    document.getElementById('gauge-' + key).textContent = Number.isFinite(value) ? value.toFixed(4) : '—';
+    intrinsicSegment.style.left = ((-left) / span) * 100 + '%';
+    intrinsicSegment.style.width = (intrinsic / span) * 100 + '%';
+    extrinsicSegment.style.left = ((extrinsicStart - left) / span) * 100 + '%';
+    extrinsicSegment.style.width = (Math.abs(extrinsic) / span) * 100 + '%';
   }
 }
 
-for (const { input, slider } of pairs) {
+function updatePage() {
+  const invalid = validateFields(inputs);
+  const prices = invalid ? null : priceOptions(pricingInputs({
+    stock: fields.stock.valueAsNumber,
+    days: fields.days.valueAsNumber,
+    volatility: fields.volatility.valueAsNumber,
+    strike: Number(strike.value),
+  }));
+
+  updateChart(prices);
+  for (const type of ['call', 'put']) {
+    const option = prices?.[type];
+    document.getElementById(type).textContent = formatNumber(option?.premium, 2);
+    document.getElementById(type + '-int').textContent = formatNumber(option?.intrinsic, 2);
+    document.getElementById(type + '-ext').textContent = formatNumber(option?.extrinsic, 2);
+  }
+
+  const option = useCall.checked ? prices?.call : prices?.put;
+  document.getElementById('gauge-delta').textContent = formatNumber(option?.delta, 4);
+  document.getElementById('gauge-theta').textContent = formatNumber(option?.theta, 4);
+  document.getElementById('gauge-gamma').textContent = formatNumber(prices?.gamma, 4);
+  document.getElementById('gauge-vega').textContent = formatNumber(prices?.vega, 4);
+}
+
+for (const input of inputs) {
+  const slider = document.getElementById('slider-' + input.id);
+  slider.defaultValue = input.defaultValue;
+  slider.value = input.value;
   slider.addEventListener('input', () => {
     input.value = slider.value;
-    if (form.checkValidity()) updatePage();
+    updatePage();
   });
   input.addEventListener('input', () => {
     if (input.validity.valid) slider.value = input.value;
-    if (form.checkValidity()) updatePage();
+    updatePage();
   });
 }
 form.addEventListener('submit', (event) => event.preventDefault());
-strike.addEventListener('change', () => {
-  if (form.checkValidity()) updatePage();
-});
+form.addEventListener('reset', () => requestAnimationFrame(updatePage));
+strike.addEventListener('change', updatePage);
 for (const button of document.querySelectorAll('[name="option-type"]')) {
-  button.addEventListener('change', () => {
-    if (form.checkValidity()) updatePage();
-  });
+  button.addEventListener('change', updatePage);
 }
-
 updatePage();

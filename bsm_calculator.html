@@ -6,151 +6,103 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="vendor/bootstrap-5.1.0/bootstrap.min.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script type="module" src="workshop.js"></script>
   <!-- Local files -->
   <script type='module' src='bsm_calculator.js'></script>
 
-  <title>PTT Options - Workshop Tools</title>
+  <title>Option Pricing Calculator | PTT Options</title>
 </head>
 
 <body>
-  <!-- Header + Nav Bar -->
-  <div class="container">
-    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
-      <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
-        <span class="fs-4">PTT Options</span>
-      </a>
-
-      <ul class="nav nav-pills">
-        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-        <li class="nav-item"><a href="bsm_calculator.html" class="nav-link active" aria-current="page">Calculator</a></li>
-        <li class="nav-item"><a href="bsm_volatility.html" class="nav-link">IV</a></li>
-        <li class="nav-item"><a href="bsm_chain_3.html" class="nav-link">Option Chain</a></li>
-        <li class="nav-item"><a href="bsm_interact.html" class="nav-link">Simulator</a></li>
+  <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="workshop-nav workshop-shell" aria-label="Workshop tools">
+      <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true"><span></span><span></span><span></span></span>PTT Options</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="workshop-links">Tools</button>
+      <ul class="site-links" id="workshop-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bsm_calculator.html" aria-current="page">Calculator</a></li>
+        <li><a href="bsm_volatility.html">Implied Volatility</a></li>
+        <li><a href="bsm_chain_3.html">Option Chain</a></li>
+        <li><a href="bsm_interact.html">Simulator</a></li>
       </ul>
-    </header>
-  </div>
-  <!-- Main Content -->
-  <main class="container">
-    <h1 class="text-center display-3 mb-5">Black-Scholes Options Calculator</h1>
-    <div class="row">
-      <!-- Configure Parameters -->
-      <div class="col-12 col-lg d-flex justify-content-center mb-4 p-4">
-        <div class="card h-100 bg-light shadow" style="width: min(100%, 310px);">
-          <div class="card-body">
-            <div class="card-title mb-4 text-center display-6">Inputs</div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="dte">Days to Expiration</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <input type="number" class="form-control text-center" id="dte" name="dte" step="1" min="0" value="90" required>
-                  <span class="input-group-text">days</span>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="strike">Strike Price</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <span class="input-group-text">$</span>
-                  <input type="number" class="form-control" id="strike" step="0.01" min="0.01" value="100" required>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="stock">Stock Price</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <span class="input-group-text">$</span>
-                  <input type="number" class="form-control" id="stock" step="0.01" min="0.01" value="100" required>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="volatility">Volatility</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <input type="number" class="form-control" id="volatility" step="1" min="0" value="20" required>
-                  <span class="input-group-text">%</span>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="interest">Interest Rate</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <input type="number" class="form-control" id="interest" step="0.01" min="0" value="0.25" required>
-                  <span class="input-group-text">%</span>
-                </div>
-              </div>
-            </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="workshop-shell page-main">
+    <div class="page-intro">
+      <h1>Option Pricing Calculator</h1>
+      <p>Estimate call and put premiums for a European stock option.</p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="pricing-inputs">
+        <h2 class="panel-heading" id="pricing-inputs">Option inputs</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="stock">Stock price ($)</label>
+            <input type="number" inputmode="decimal" id="stock" min="0.01" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="strike">Strike price ($)</label>
+            <input type="number" inputmode="decimal" id="strike" min="0.01" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="dte">Days to expiry</label>
+            <input type="number" inputmode="numeric" id="dte" min="0" step="1" required>
+          </div>
+          <div class="field">
+            <label for="volatility">Annual volatility (%)</label>
+            <input type="number" inputmode="decimal" id="volatility" min="0" step="any" required>
           </div>
         </div>
-      </div>
-      <!-- Premiums -->
-      <div class="col-12 col-lg d-flex justify-content-center mb-4 p-4">
-        <div class="card h-100 bg-success text-white shadow" style="width: min(100%, 310px);">
-          <div class="card-body">
-            <div class="card-title text-center mb-4 display-6">Premium</div>
-            <div class="row justify-content-evenly mb-3 h5">
-              <div class="col text-end text-nowrap">Call Premium</div>
-              <div class="col-5" id="call-premium"></div>
-            </div>
-            <div class="row justify-content-evenly mb-3">
-              <div class="col-5 text-end">Intrinsic</div>
-              <div class="col-5" id="call-intrinsic"></div>
-            </div>
-            <div class="row justify-content-evenly mb-3">
-              <div class="col-5 text-end">Extrinsic</div>
-              <div class="col-5" id="call-extrinsic"></div>
-            </div>
-            <div class="row justify-content-evenly mb-3 h5">
-              <div class="col text-end text-nowrap">Put Premium</div>
-              <div class="col-5" id="put-premium"></div>
-            </div>
-            <div class="row justify-content-evenly mb-3">
-              <div class="col-5 text-end">Intrinsic</div>
-              <div class="col-5" id="put-intrinsic"></div>
-            </div>
-            <div class="row justify-content-evenly mb-3">
-              <div class="col-5 text-end">Extrinsic</div>
-              <div class="col-5" id="put-extrinsic"></div>
-            </div>
+        <details class="disclosure">
+          <summary>Model assumptions</summary>
+          <div class="disclosure-body field">
+            <label for="interest">Annual interest rate (%)</label>
+            <input type="number" inputmode="decimal" id="interest" min="0" step="0.01" required>
+            <p class="help-text mt-2">The model assumes the stock pays no dividends.</p>
           </div>
+        </details>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="pricing-results">
+        <h2 class="panel-heading" id="pricing-results">Theoretical premium</h2>
+        <div class="price-pair">
+          <div class="price-tile"><span>Call</span><strong id="call-premium">—</strong></div>
+          <div class="price-tile"><span>Put</span><strong id="put-premium">—</strong></div>
         </div>
-      </div>
-      <!-- Greeks -->
-      <div class="col-12 col-lg d-flex justify-content-center mb-4 p-4">
-        <div class="card h-100 bg-primary text-white shadow" style="width: min(100%, 310px);">
-          <div class="card-body">
-            <div class="card-title text-center mb-4 display-6">Greeks</div>
-            <div class="row mb-3">
-              <div class="col"></div>
-              <div class="col text-center h5">Call</div>
-              <div class="col text-center h5">Put</div>
-            </div>
-            <div class="row mb-3">
-              <div class="col text-end fs-5 fw-bold">Delta</div>
-              <div class="col text-center fs-5" id="call-delta"></div>
-              <div class="col text-center fs-5" id="put-delta"></div>
-            </div>
-            <div class="row mb-3">
-              <div class="col text-end fs-5 fw-bold">Theta</div>
-              <div class="col text-center fs-5" id="call-theta"></div>
-              <div class="col text-center fs-5" id="put-theta"></div>
-            </div>
-            <div class="row mb-3">
-              <div class="col-4 text-end fs-5 fw-bold">Gamma</div>
-              <div class="col-8 text-center fs-5" id="gamma"></div>
-            </div>
-            <div class="row mb-3">
-              <div class="col-4 text-end fs-5 fw-bold">Vega</div>
-              <div class="col-8 text-center fs-5" id="vega"></div>
-            </div>
+
+        <details class="disclosure">
+          <summary>Premium breakdown</summary>
+          <div class="disclosure-body">
+            <table class="value-table">
+              <thead><tr><th scope="col">Value</th><th scope="col">Call</th><th scope="col">Put</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Intrinsic</th><td id="call-intrinsic"></td><td id="put-intrinsic"></td></tr>
+                <tr><th scope="row">Extrinsic</th><td id="call-extrinsic"></td><td id="put-extrinsic"></td></tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-      </div>
+        </details>
+
+        <details class="disclosure">
+          <summary>Greeks</summary>
+          <div class="disclosure-body">
+            <p class="help-text mb-2">Theta is per day. Vega is per percentage point of volatility.</p>
+            <table class="value-table">
+              <thead><tr><th scope="col">Greek</th><th scope="col">Call</th><th scope="col">Put</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Delta</th><td id="call-delta"></td><td id="put-delta"></td></tr>
+                <tr><th scope="row">Theta</th><td id="call-theta"></td><td id="put-theta"></td></tr>
+                <tr><th scope="row">Gamma</th><td id="gamma" colspan="2"></td></tr>
+                <tr><th scope="row">Vega</th><td id="vega" colspan="2"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
     </div>
   </main>
 </body>
-
 </html>

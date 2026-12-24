@@ -1,0 +1,12 @@
+{
+  "name": "blackscholes-workshop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/blackscholes.test.mjs",
+    "test:browser": "node --test tests/browser-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

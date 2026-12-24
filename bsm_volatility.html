@@ -6,118 +6,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="vendor/bootstrap-5.1.0/bootstrap.min.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script type="module" src="workshop.js"></script>
   <!-- Local files -->
   <script type='module' src='bsm_volatility.js'></script>
 
-  <title>PTT Options - Workshop Tools</title>
+  <title>Implied Volatility Calculator | PTT Options</title>
 </head>
 
 <body>
-  <!-- Header + Nav Bar -->
-  <div class="container">
-    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
-      <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
-        <span class="fs-4">PTT Options</span>
-      </a>
-
-      <ul class="nav nav-pills">
-        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-        <li class="nav-item"><a href="bsm_calculator.html" class="nav-link">Calculator</a></li>
-        <li class="nav-item"><a href="bsm_volatility.html" class="nav-link active" aria-current="page">IV</a></li>
-        <li class="nav-item"><a href="bsm_chain_3.html" class="nav-link">Option Chain</a></li>
-        <li class="nav-item"><a href="bsm_interact.html" class="nav-link">Simulator</a></li>
+  <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="workshop-nav workshop-shell" aria-label="Workshop tools">
+      <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true"><span></span><span></span><span></span></span>PTT Options</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="workshop-links">Tools</button>
+      <ul class="site-links" id="workshop-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bsm_calculator.html">Calculator</a></li>
+        <li><a href="bsm_volatility.html" aria-current="page">Implied Volatility</a></li>
+        <li><a href="bsm_chain_3.html">Option Chain</a></li>
+        <li><a href="bsm_interact.html">Simulator</a></li>
       </ul>
-    </header>
-  </div>
-  <!-- Main Content  -->
-  <main class="container">
-    <h1 class="text-center display-3 mb-5">Black-Scholes IV Calculator</h1>
-    <form class="row justify-content-center" id="iv-form">
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="workshop-shell page-main">
+    <div class="page-intro">
+      <h1>Implied Volatility</h1>
+      <p>Work backward from a quoted premium to find the volatility the price implies.</p>
+    </div>
 
-      <!-- Input card  -->
-      <div class="col-12 col-lg-5 d-flex justify-content-center p-3 ">
-        <div class="card h-100 shadow bg-light" style="width: min(100%, 380px);">
-          <div class="card-body m-3">
-            <div class="card-title mb-4 text-center display-6">Inputs</div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="dte">Days to Expiration</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <input type="number" class="form-control text-center" id="dte" name="dte" step="1" min="1" value="90" required>
-                  <span class="input-group-text">days</span>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="strike">Strike Price</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <span class="input-group-text">$</span>
-                  <input type="number" class="form-control" id="strike" step="0.01" min="0.01" value="100" required>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="stock">Stock Price</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <span class="input-group-text">$</span>
-                  <input type="number" class="form-control" id="stock" step="0.01" min="0.01" value="100" required>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-3">
-              <label class="col-6 col-form-label text-nowrap" for="interest">Interest Rate</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <input type="number" class="form-control" id="interest" step="0.01" min="0" value="0.25" required>
-                  <span class="input-group-text">%</span>
-                </div>
-              </div>
-            </div>
+    <div class="tool-layout">
+      <form class="panel" id="iv-form" novalidate aria-labelledby="iv-inputs">
+        <h2 class="panel-heading" id="iv-inputs">Option quote</h2>
+        <fieldset class="option-choice">
+          <legend class="field-label">Option type</legend>
+          <label><input type="radio" name="radio" id="radio-call" value="call" checked> Call</label>
+          <label><input type="radio" name="radio" id="radio-put" value="put"> Put</label>
+        </fieldset>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="premium">Option premium ($)</label>
+            <input type="number" inputmode="decimal" id="premium" min="0" step="0.01" value="5" required>
+          </div>
+          <div class="field">
+            <label for="dte">Days to expiry</label>
+            <input type="number" inputmode="numeric" id="dte" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="stock">Stock price ($)</label>
+            <input type="number" inputmode="decimal" id="stock" min="0.01" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="strike">Strike price ($)</label>
+            <input type="number" inputmode="decimal" id="strike" min="0.01" step="0.01" required>
           </div>
         </div>
-      </div>
-
-      <!-- Calculate card -->
-      <div class="col-12 col-lg-5 d-flex justify-content-center p-3">
-        <div class="card h-100 shadow bg-warning bg-opacity-10" style="width: min(100%, 380px);">
-          <div class="card-body m-3">
-            <div class="row justify-content-evenly py-3">
-              <div class="col-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="radio" id="radio-call" value="call" checked>
-                  <label class="form-check-label" for="radio-call">Call</label>
-                </div>
-              </div>
-              <div class="col-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="radio" id="radio-put" value="put">
-                  <label class="form-check-label" for="radio-put">Put</label>
-                </div>
-              </div>
-            </div>
-            <div class="row py-3">
-              <label class="col-6 col-form-label text-nowrap" for="premium">Option Premium</label>
-              <div class="col-6">
-                <div class="input-group">
-                  <span class="input-group-text">$</span>
-                  <input type="number" class="form-control" id="premium" step="0.01" min="0" value="5" required>
-                </div>
-              </div>
-            </div>
-            <div class="row py-3 align-items-center">
-              <div class="col-6">Implied Volatility</div>
-              <output class="col-6 text-center fs-3" id="volatility"></output>
-            </div>
-            <div class="row py-3">
-              <button type="submit" class="col btn btn-primary" id="button-calculate">Calculate</button>
-            </div>
+        <details class="disclosure">
+          <summary>Model assumptions</summary>
+          <div class="disclosure-body field">
+            <label for="interest">Annual interest rate (%)</label>
+            <input type="number" inputmode="decimal" id="interest" min="0" step="0.01" required>
+            <p class="help-text mt-2">The model assumes the stock pays no dividends.</p>
           </div>
-        </div>
-      </div>
-    </form>
+        </details>
+        <button class="button button-primary form-apply" id="button-calculate" type="submit">Calculate</button>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="iv-heading">
+        <h2 class="panel-heading" id="iv-heading">Annualized volatility</h2>
+        <output class="iv-value" id="volatility" tabindex="-1" aria-describedby="iv-feedback">—</output>
+        <p class="help-text mt-2" id="iv-feedback" role="status" hidden></p>
+      </section>
+    </div>
   </main>
 </body>
-
 </html>

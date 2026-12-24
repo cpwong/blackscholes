@@ -1,42 +1,32 @@
-import { optionBSM } from './blackscholes.js';
+import { priceOptions } from './blackscholes.js';
+import { formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
 
-const inputs = ['dte', 'strike', 'stock', 'interest', 'volatility'].map((id) =>
-  document.getElementById(id)
-);
-
-const amounts = {
-  'call-premium': 'callPrice',
-  'call-intrinsic': 'callInt',
-  'call-extrinsic': 'callExt',
-  'put-premium': 'putPrice',
-  'put-intrinsic': 'putInt',
-  'put-extrinsic': 'putExt',
-};
-
-const greeks = {
-  'call-delta': 'callDelta',
-  'call-theta': 'callTheta',
-  'put-delta': 'putDelta',
-  'put-theta': 'putTheta',
-  gamma: 'gamma',
-  vega: 'vega',
-};
+const fields = pricingFields({
+  days: 'dte',
+  strike: 'strike',
+  stock: 'stock',
+  interest: 'interest',
+  volatility: 'volatility',
+});
+const inputs = Object.values(fields);
 
 function updatePage() {
-  const valid = inputs.every((input) => input.validity.valid);
-  if (valid) {
-    const [days, strike, stock, interest, volatility] = inputs.map((input) => input.valueAsNumber);
-    Object.assign(optionBSM, { time: days / 365, strike, stock, rate: interest / 100, vol: volatility / 100 });
-    optionBSM.calculate();
-  }
+  const invalid = validateFields(inputs);
+  const entered = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, input.valueAsNumber]));
+  const prices = invalid ? null : priceOptions(pricingInputs(entered));
 
-  for (const [id, property] of Object.entries(amounts)) {
-    document.getElementById(id).textContent = valid ? '$ ' + optionBSM[property].toFixed(2) : '—';
+  for (const type of ['call', 'put']) {
+    for (const amount of ['premium', 'intrinsic', 'extrinsic']) {
+      const value = prices?.[type][amount];
+      document.getElementById(type + '-' + amount).textContent =
+        Number.isFinite(value) ? '$ ' + value.toFixed(2) : '—';
+    }
+    for (const greek of ['delta', 'theta']) {
+      document.getElementById(type + '-' + greek).textContent = formatNumber(prices?.[type][greek], 4);
+    }
   }
-  for (const [id, property] of Object.entries(greeks)) {
-    const value = optionBSM[property];
-    document.getElementById(id).textContent = valid && Number.isFinite(value) ? value.toFixed(4) : '—';
-  }
+  document.getElementById('gamma').textContent = formatNumber(prices?.gamma, 4);
+  document.getElementById('vega').textContent = formatNumber(prices?.vega, 4);
 }
 
 for (const input of inputs) input.addEventListener('input', updatePage);
