@@ -1,0 +1,133 @@
+.simulator-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.simulator-heading h2 { margin: 0; }
+
+.simulator-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.25rem;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.simulator-control input[type="range"] {
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  accent-color: var(--accent);
+}
+
+.premium-chart { margin-block: 0.9rem; }
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  align-items: center;
+  margin-block: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.chart-track {
+  position: relative;
+  height: 0.9rem;
+  background: #edf3f3;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.chart-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--zero, 0%);
+  border-inline-start: 1px solid #688a8b;
+}
+
+.chart-segment {
+  position: absolute;
+  inset-block: 0;
+}
+
+.intrinsic { --segment-color: #344b84; }
+.extrinsic { --segment-color: #198475; }
+
+.chart-segment,
+.legend-key::before { background: var(--segment-color); }
+
+.chart-legend {
+  display: flex;
+  gap: 0.85rem;
+  margin-inline-start: 2.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.legend-key::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-inline-end: 0.25rem;
+  border-radius: 0.14rem;
+}
+
+.greek-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.greek-values dd { margin: 0; }
+
+.simulator-quote { grid-area: quote; }
+.simulator-inputs { grid-area: scenario; }
+.simulator-detail { grid-area: detail; }
+
+.simulator-layout {
+  grid-template-areas: "quote" "scenario" "detail";
+}
+
+@media (max-width: 47.99rem) and (min-height: 30rem) {
+  .simulator-quote {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 2;
+    padding-block: 0.65rem;
+  }
+
+  .simulator-quote .panel-heading {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .simulator-quote .price-tile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.1rem 0.45rem;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .simulator-quote .price-tile strong {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .simulator-inputs :is(input, select, button),
+  .simulator-detail summary { scroll-margin-top: 7rem; }
+}
+
+@media (min-width: 48rem) {
+  .simulator-layout {
+    grid-template-areas: "scenario quote" "scenario detail";
+    grid-template-rows: auto 1fr;
+  }
+}

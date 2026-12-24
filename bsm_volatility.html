@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="vendor/bootstrap-5.1.0/bootstrap.min.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script type="module" src="workshop.js"></script>
+  <!-- Local files -->
+  <script type='module' src='bsm_volatility.js'></script>
+
+  <title>Implied Volatility Calculator | PTT Options</title>
+</head>
+
+<body>
+  <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="workshop-nav workshop-shell" aria-label="Workshop tools">
+      <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true"><span></span><span></span><span></span></span>PTT Options</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="workshop-links">Tools</button>
+      <ul class="site-links" id="workshop-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bsm_calculator.html">Calculator</a></li>
+        <li><a href="bsm_volatility.html" aria-current="page">Implied Volatility</a></li>
+        <li><a href="bsm_chain_3.html">Option Chain</a></li>
+        <li><a href="bsm_interact.html">Simulator</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="workshop-shell page-main">
+    <div class="page-intro">
+      <h1>Implied Volatility</h1>
+      <p>Work backward from a quoted premium to find the volatility the price implies.</p>
+    </div>
+
+    <div class="tool-layout">
+      <form class="panel" id="iv-form" novalidate aria-labelledby="iv-inputs">
+        <h2 class="panel-heading" id="iv-inputs">Option quote</h2>
+        <fieldset class="option-choice">
+          <legend class="field-label">Option type</legend>
+          <label><input type="radio" name="radio" id="radio-call" value="call" checked> Call</label>
+          <label><input type="radio" name="radio" id="radio-put" value="put"> Put</label>
+        </fieldset>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="premium">Option premium ($)</label>
+            <input type="number" inputmode="decimal" id="premium" min="0" step="0.01" value="5" required>
+          </div>
+          <div class="field">
+            <label for="dte">Days to expiry</label>
+            <input type="number" inputmode="numeric" id="dte" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="stock">Stock price ($)</label>
+            <input type="number" inputmode="decimal" id="stock" min="0.01" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="strike">Strike price ($)</label>
+            <input type="number" inputmode="decimal" id="strike" min="0.01" step="0.01" required>
+          </div>
+        </div>
+        <details class="disclosure">
+          <summary>Model assumptions</summary>
+          <div class="disclosure-body field">
+            <label for="interest">Annual interest rate (%)</label>
+            <input type="number" inputmode="decimal" id="interest" min="0" step="0.01" required>
+            <p class="help-text mt-2">The model assumes the stock pays no dividends.</p>
+          </div>
+        </details>
+        <button class="button button-primary form-apply" id="button-calculate" type="submit">Calculate</button>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="iv-heading">
+        <h2 class="panel-heading" id="iv-heading">Annualized volatility</h2>
+        <output class="iv-value" id="volatility" tabindex="-1" aria-describedby="iv-feedback">—</output>
+        <p class="help-text mt-2" id="iv-feedback" role="status" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

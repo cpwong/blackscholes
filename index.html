@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="vendor/bootstrap-5.1.0/bootstrap.min.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script type="module" src="workshop.js"></script>
+  <script type="module" src="workshop-home.js"></script>
+  <title>Workshop Tools | PTT Options</title>
+</head>
+
+<body>
+  <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="workshop-nav workshop-shell" aria-label="Workshop tools">
+      <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true"><span></span><span></span><span></span></span>PTT Options</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="workshop-links">Tools</button>
+      <ul class="site-links" id="workshop-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="bsm_calculator.html">Calculator</a></li>
+        <li><a href="bsm_volatility.html">Implied Volatility</a></li>
+        <li><a href="bsm_chain_3.html">Option Chain</a></li>
+        <li><a href="bsm_interact.html">Simulator</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="workshop-shell page-main">
+    <section class="home-hero" aria-labelledby="home-heading">
+      <div>
+        <h1 id="home-heading">Options <span>Workshop</span></h1>
+        <p>Price a call or put, then explore how volatility, time, and stock price change its value.</p>
+        <a class="button button-primary" href="bsm_calculator.html">Open Calculator <span aria-hidden="true">→</span></a>
+      </div>
+
+      <figure class="hero-chart">
+        <figcaption>Option premium by stock price</figcaption>
+        <p class="hero-chart-note small">$100 strike · 90 days · 20% volatility</p>
+        <canvas aria-label="The call premium rises and the put premium falls as the stock price increases." role="img"></canvas>
+        <div class="chart-keys"><span>Call premium</span><span>Put premium</span></div>
+      </figure>
+    </section>
+
+    <div class="tool-launchers">
+      <a class="tool-link" href="bsm_volatility.html">
+        <h2>Implied Volatility <span aria-hidden="true">→</span></h2>
+        <p>Find the volatility implied by an option quote.</p>
+      </a>
+      <a class="tool-link" href="bsm_chain_3.html">
+        <h2>Option Chain <span aria-hidden="true">→</span></h2>
+        <p>Compare call and put premiums across strikes and expirations.</p>
+      </a>
+      <a class="tool-link" href="bsm_interact.html">
+        <h2>Simulator <span aria-hidden="true">→</span></h2>
+        <p>Move a slider and watch premiums respond in real time.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

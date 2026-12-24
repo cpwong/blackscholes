@@ -1,0 +1,81 @@
+.chain-results { min-width: 0; }
+
+.chain-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: end;
+  margin-bottom: 0.9rem;
+}
+
+.chain-toolbar .field { flex: 0 1 15rem; }
+.chain-toolbar .help-text { padding-block: 0.25rem; }
+
+.chain-feedback {
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.55rem;
+  background: #fff2d9;
+  color: #593f17;
+  font-size: 0.875rem;
+}
+
+.chain-table-scroll {
+  max-height: min(60vh, 27rem);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
+.chain-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chain-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #eaf1f4;
+}
+
+.chain-table :is(th, td) {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.chain-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.chain-table .strike-column { text-align: center; }
+.chain-table tbody .strike-column { font-weight: 690; }
+
+.chain-table .closest-row {
+  background: var(--tint);
+  color: var(--accent-deep);
+}
+
+.closest-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.chain-table #closest-strike:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.chain-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.chain-actions .button { font-size: 0.82rem; }
+
+@media (min-width: 48rem) {
+  .chain-layout { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+}
