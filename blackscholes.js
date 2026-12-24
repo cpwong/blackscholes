@@ -1,20 +1,24 @@
-/* The Black and Scholes (1973) Stock option formula */
-/*
-S=Stock price
-X=Strike price
-T=Years to maturity
-r= Risk-free rate
-v=Volatility
-*/
-export const optionBSM = {
-  // Inputs
-  stock: 100, // Stock
-  strike: 100, // Strike
-  time: 90 / 365, // Time to expiration (annualised / 365 days)
-  rate: 0.0025, // Risk-free interest rate
-  vol: 0.2, // Implied volatility
+// Black–Scholes (1973) formulas for European options on a stock without dividends.
+function normalDensity(x) {
+  return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+}
 
-  // Outputs
+function normalCDF(x) {
+  if (x === 0) return 0.5;
+  if (x < 0) return 1 - normalCDF(-x);
+
+  const k = 1 / (1 + 0.2316419 * x);
+  return 1 - normalDensity(x) * k *
+    (0.31938153 + k * (-0.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429))));
+}
+
+export const optionBSM = {
+  stock: 100,
+  strike: 100,
+  time: 90 / 365,
+  rate: 0.0025,
+  vol: 0.2,
+
   callPrice: 0,
   callInt: 0,
   callExt: 0,
@@ -28,131 +32,85 @@ export const optionBSM = {
   gamma: 0,
   vega: 0,
 
-  // PUBLIC Methods
-  calculate: function () {
-    function CND(x) {
-      var k = 0;
-      var a1 = 0.31938153;
-      var a2 = -0.356563782;
-      var a3 = 1.781477937;
-      var a4 = -1.821255978;
-      var a5 = 1.330274429;
-      if (x < 0.0) {
-        return 1 - CND(-x);
-      } else {
-        k = 1.0 / (1.0 + 0.2316419 * x);
-      }
-      return (
-        1.0 -
-        (Math.exp((-x * x) / 2.0) / Math.sqrt(2 * Math.PI)) *
-          k *
-          (a1 +
-            k *
-              (-0.356563782 +
-                k * (1.781477937 + k * (-1.821255978 + k * 1.330274429))))
-      );
-    }
-    // Local Variables
-    var S = this.stock;
-    var X = this.strike;
-    var r = this.rate;
-    var v = this.vol;
-    var T = this.time;
-    // Prevent errors when using T = 0
-    if (T === 0) {
-      T = 0.00000001;
-      var d1 = (Math.log(S / X) + (r + (v * v) / 2.0) * T) / (v * Math.sqrt(T));
-      var d2 = d1 - v * Math.sqrt(T);
+  calculate() {
+    const { stock, strike, time, rate, vol } = this;
+    this.callInt = Math.max(0, stock - strike);
+    this.putInt = Math.max(0, strike - stock);
 
-      this.callInt = Math.max(0, S - X);
-      this.callExt = 0;
+    if (time === 0) {
       this.callPrice = this.callInt;
-
-      this.putInt = Math.max(0, X - S);
-      this.putExt = 0;
       this.putPrice = this.putInt;
-    } else {
-      var d1 = (Math.log(S / X) + (r + (v * v) / 2.0) * T) / (v * Math.sqrt(T));
-      var d2 = d1 - v * Math.sqrt(T);
-
-      this.callPrice = S * CND(d1) - X * Math.exp(-r * T) * CND(d2);
-      this.callInt = Math.max(0, S - X);
-      this.callExt = this.callPrice - this.callInt;
-
-      this.putPrice = X * Math.exp(-r * T) * CND(-d2) - S * CND(-d1);
-      this.putInt = Math.max(0, X - S);
-      this.putExt = this.putPrice - this.putInt;
+      this.callExt = this.putExt = 0;
+      this.callDelta = stock === strike ? NaN : Number(stock > strike);
+      this.putDelta = this.callDelta - 1;
+      this.callTheta = this.putTheta = NaN;
+      this.gamma = stock === strike ? NaN : 0;
+      this.vega = 0;
+      return;
     }
-    this.callDelta = CND(d1);
-    this.callTheta =
-      (-(S * (Math.exp(-Math.pow(d1, 2) / 2) / Math.sqrt(2 * Math.PI)) * v) /
-        (2 * Math.sqrt(T)) -
-        r * X * Math.exp(-(r * T)) * CND(d2)) /
-      365;
-    this.putDelta = CND(d1) - 1;
-    this.putTheta =
-      (-(S * (Math.exp(-Math.pow(d1, 2) / 2) / Math.sqrt(2 * Math.PI)) * v) /
-        (2 * Math.sqrt(T)) +
-        r * X * Math.exp(-(r * T)) * CND(-d2)) /
-      365;
-    this.gamma =
-      Math.exp(-Math.pow(d1, 2) / 2) /
-      Math.sqrt(2 * Math.PI) /
-      (S * v * Math.sqrt(T));
-    this.vega =
-      (S *
-        Math.sqrt(T) *
-        (Math.exp(-Math.pow(d1, 2) / 2) / Math.sqrt(2 * Math.PI))) /
-      100;
+
+    const rootTime = Math.sqrt(time);
+    const totalVolatility = vol * rootTime;
+    const discountedStrike = strike * Math.exp(-rate * time);
+    const logForwardMoneyness = Math.log(stock / strike) + rate * time;
+    // At zero volatility the payoff is determined by the discounted strike.
+    const d1 = totalVolatility === 0
+      ? (stock === discountedStrike ? 0 : Math.sign(stock - discountedStrike) * Infinity)
+      : logForwardMoneyness / totalVolatility + totalVolatility / 2;
+    const d2 = d1 - totalVolatility;
+    const callProbability = normalCDF(d1);
+    const exerciseProbability = normalCDF(d2);
+    const density = normalDensity(d1);
+
+    this.callPrice = Math.max(0, stock * callProbability - discountedStrike * exerciseProbability);
+    this.putPrice = Math.max(0, discountedStrike * (1 - exerciseProbability) - stock * (1 - callProbability));
+    this.callExt = this.callPrice - this.callInt;
+    this.putExt = this.putPrice - this.putInt;
+    this.callDelta = callProbability;
+    this.putDelta = callProbability - 1;
+
+    const timeDecay = -stock * density * vol / (2 * rootTime);
+    const strikeDecay = rate * discountedStrike;
+    this.callTheta = (timeDecay - strikeDecay * exerciseProbability) / 365;
+    this.putTheta = (timeDecay + strikeDecay * (1 - exerciseProbability)) / 365;
+    this.gamma = totalVolatility > 0 ? density / (stock * totalVolatility) : (d1 === 0 ? NaN : 0);
+    this.vega = stock * rootTime * density / 100;
   },
 };
 
-// Wrapper function return option premium based on volatility and put/call flag
-function getPremium(pcFlag, vol) {
-  optionBSM.vol = vol;
-  optionBSM.calculate();
-  if (pcFlag === 'call') {
-    return optionBSM.callPrice;
-  } else {
-    return optionBSM.putPrice;
+// Find the annualized volatility (as a fraction) in the supported range of 0–400%.
+export function calculateIV(optionType, premium) {
+  const model = { ...optionBSM };
+  const target = Number(premium);
+  if (!(model.time > 0 && model.stock > 0 && model.strike > 0 && Number.isFinite(target) && target >= 0)) {
+    return 'NA';
   }
-}
 
-// Calculate the IV based on call/put option price using bisection method
-export function calculateIV(pcFlag, premium) {
-  var tempVol = optionBSM.vol;
-  var epsilon = 0.00000001;
-  var counter = 0;
-  var vLow = 0.005; // 0.5 %
-  var vHigh = 4; // 400 %
-  var cLow = getPremium(pcFlag, vLow);
-  var cHigh = getPremium(pcFlag, vHigh);
-  var vi = vLow + ((premium - cLow) * (vHigh - vLow)) / (cHigh - cLow);
+  const priceKey = optionType === 'call' ? 'callPrice' : 'putPrice';
+  function priceAt(volatility) {
+    model.vol = volatility;
+    model.calculate();
+    return model[priceKey];
+  }
 
-  while (Math.abs(premium - getPremium(pcFlag, vi)) > epsilon) {
-    if (counter++ > 100) {
-      optionBSM.vol = tempVol;
-      return 'NA';
-    }
-    if (getPremium(pcFlag, vi) < premium) {
-      vLow = vi;
+  let low = 0;
+  let high = 4;
+  const lowPrice = priceAt(low);
+  const highPrice = priceAt(high);
+  const epsilon = 1e-8;
+  if (target < lowPrice - epsilon || target > highPrice + epsilon || highPrice === lowPrice) return 'NA';
+  if (Math.abs(target - lowPrice) <= epsilon) return low;
+  if (Math.abs(target - highPrice) <= epsilon) return high;
+
+  for (let step = 0; step < 64; step++) {
+    const mid = (low + high) / 2;
+    const price = priceAt(mid);
+    if (Math.abs(price - target) <= epsilon) return mid;
+    if (price < target) {
+      low = mid;
     } else {
-      vHigh = vi;
+      high = mid;
     }
-    cLow = getPremium(pcFlag, vLow);
-    cHigh = getPremium(pcFlag, vHigh);
-    vi = vLow + ((premium - cLow) * (vHigh - vLow)) / (cHigh - cLow);
   }
-  optionBSM.vol = tempVol;
-  return vi;
-}
-
-// Round "value"" to nearest "factor" multiple
-function mRound(value, factor) {
-  return Math.round(value / factor) * factor;
-}
-
-function dRound(value, decimal) {
-  var x = Math.pow(10, decimal);
-  return (Math.round(value * x) / x).toFixed(decimal);
+  return 'NA';
 }

@@ -1,31 +1,20 @@
 import { optionBSM, calculateIV } from './blackscholes.js';
 
-window.onload = function initPage() {
-  // const input = ['dte', 'strike', 'stock', 'interest'];
-  // input.forEach((id) =>
-  //   document.getElementById(id).addEventListener('change', updatePage)
-  // );
-  document
-    .getElementById('button-calculate')
-    .addEventListener('click', updatePage);
-  updatePage();
-};
+const form = document.getElementById('iv-form');
+const result = document.getElementById('volatility');
 
 function updatePage() {
-  optionBSM.time = document.getElementById('dte').value / 365;
-  optionBSM.strike = document.getElementById('strike').value;
-  optionBSM.stock = document.getElementById('stock').value;
-  optionBSM.rate = document.getElementById('interest').value / 100;
+  const [days, strike, stock, interest, premium] = ['dte', 'strike', 'stock', 'interest', 'premium']
+    .map((id) => document.getElementById(id).valueAsNumber);
+  Object.assign(optionBSM, { time: days / 365, strike, stock, rate: interest / 100 });
 
-  let iv;
-  let premium = document.getElementById('premium').value;
-  console.log(optionBSM);
-  if (document.getElementById('radio-call').checked) {
-    iv = calculateIV('call', premium).toFixed(2);
-    console.log('Calculate IV for CALL:', iv);
-  } else {
-    iv = calculateIV('put', premium).toFixed(2);
-    console.log('Calculate IV for PUT:', iv);
-  }
-  document.getElementById('volatility').innerHTML = iv + ' %';
+  const type = form.elements.radio.value;
+  const volatility = calculateIV(type, premium);
+  result.textContent = volatility === 'NA' ? 'No solution' : (volatility * 100).toFixed(2) + '%';
 }
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  updatePage();
+});
+updatePage();

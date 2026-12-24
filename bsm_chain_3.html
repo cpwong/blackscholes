@@ -1,136 +1,86 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-	<title>Option Chain Simulation</title>
-	<!-- External files -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
-	<script src='https://cdn.datatables.net/1.10.0/js/jquery.dataTables.js'></script>
-	<link rel='stylesheet' type='text/css' href='https://cdn.datatables.net/1.10.0/css/jquery.dataTables.css'>
-
-	<script type='text/javascript' src='https://www.amcharts.com/lib/3/amcharts.js'></script>
-	<script type='text/javascript' src='https://www.amcharts.com/lib/3/serial.js'></script>
-	<script type='text/javascript' src='https://www.amcharts.com/lib/3/amstock.js'></script>
-	<script type='text/javascript' src='https://www.amcharts.com/lib/3/themes/light.js'></script>
-	<script type='text/javascript' src='https://www.amcharts.com/lib/3/exporting/amexport_combined.js'></script>
-
-	<!-- Local files -->
-	<script type='text/javascript' language='javascript' src='xdate.js'></script>
-	<script type='text/javascript' language='javascript' src='blackscholes.js'></script>
-	<script type='text/javascript' language='javascript' src='bsm_chain_3.js'></script>
-	<link rel='stylesheet' type='text/css' href='jquery/jquery-ui-1.10.4.custom.min.css'>    
-	<link rel='stylesheet' type='text/css' href='bsm_chain_3.css'>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option Chain | PTT Options</title>
+  <link rel="stylesheet" href="vendor/bootstrap-5.1.0/bootstrap.min.css">
+  <link rel="stylesheet" href="bsm_chain_3.css">
+  <script type="module" src="bsm_chain_3.js"></script>
 </head>
 <body>
-<div class='box-parameters'>
-	<table><tbody>
-		<tr>
-			<td>Current Date</td>
-			<td><input type='text' class='date' id='current-date'></td></tr>
-		<tr>
-			<td>Stock Price ($)</td>
-			<td><input type='text' class='spinner' id='stock-price' ></td></tr>
-		<tr>
-			<td>Volatility</td>
-			<td><input type='text' class='spinner' id='volatility'><span class='suffix'>%</span></td></tr>
-		<tr>
-			<td>Expiration Date</td>
-			<td><input type='text' class='date' id='expiry-date'></td></tr>
-	</tbody></table>
-</div>
-<div class='box-buttons'><button class='update-external'>Update Chain</button></div>
-<div class='empty-line'></div>
-<div id='tabs'>
-	<ul>
-		<li><a href='#tab1'>Front Month</a></li>
-		<li><a href='#tab2'>Front Month + 30 days</a></li>
-		<li><a href='#tab3'>Front Month + 60 days</a></li>
-	</ul>
-	<div id='tab1'>
-		<h2 id='dte1'>Front Month</h2>
-		<table class='display' id='month1'>
-		<thead class='center'>
-			<tr>
-				<th colspan='3'>CALL</th>
-				<th rowspan='2'>Strike</th>
-				<th colspan='3'>PUT</th>
-				<th rowspan='2'>Gamma</th>
-				<th rowspan='2'>Vega</th>
-			</tr>
-			<tr>
-				<th></th><th></th><th></th><th></th><th></th><th></th>
-			</tr>
-		</thead>
-		<tfoot class='center'>
-			<th>Bid/Ask</th>
-			<th>Delta</th>
-			<th>Theta</th>
-			<th>Strike</th>
-			<th>Bid/Ask</th>
-			<th>Delta</th>
-			<th>Theta</th>
-			<th>Gamma</th>
-			<th>Vega</th>
-		</tfoot>
-		</table>
-	</div>
-	<div id='tab2'>
-		<h2 id='dte2'>Front Month + 1 Month</h2>
-		<table class='display' id='month2'>
-		<thead class='center'>
-			<tr>
-				<th colspan='3'>CALL</th>
-				<th rowspan='2'>Strike</th>
-				<th colspan='3'>PUT</th>
-				<th rowspan='2'>Gamma</th>
-				<th rowspan='2'>Vega</th>
-			</tr>
-			<tr>
-				<th></th><th></th><th></th><th></th><th></th><th></th>
-			</tr>
-		</thead>
-		<tfoot class='center'>
-			<th>Bid/Ask</th>
-			<th>Delta</th>
-			<th>Theta</th>
-			<th>Strike</th>
-			<th>Bid/Ask</th>
-			<th>Delta</th>
-			<th>Theta</th>
-			<th>Gamma</th>
-			<th>Vega</th>
-		</tfoot>
-		</table>
-	</div>
-	<div id='tab3'>
-		<h2 id='dte3'>Front Month + 2 Months</h2>
-		<table class='display' id='month3'>
-		<thead class='center'>
-			<tr>
-				<th colspan='3'>CALL</th>
-				<th rowspan='2'>Strike</th>
-				<th colspan='3'>PUT</th>
-				<th rowspan='2'>Gamma</th>
-				<th rowspan='2'>Vega</th>
-			</tr>
-			<tr>
-				<th></th><th></th><th></th><th></th><th></th><th></th>
-			</tr>
-		</thead>
-		<tfoot class='center'>
-			<th>Bid/Ask</th>
-			<th>Delta</th>
-			<th>Theta</th>
-			<th>Strike</th>
-			<th>Bid/Ask</th>
-			<th>Delta</th>
-			<th>Theta</th>
-			<th>Gamma</th>
-			<th>Vega</th>
-		</tfoot>
-		</table>
-	</div>
-</div>
+  <header class="container">
+    <nav class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 mb-4 border-bottom" aria-label="Workshop tools">
+      <a class="fs-4 text-dark text-decoration-none" href="index.html">PTT Options</a>
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="bsm_calculator.html">Calculator</a></li>
+        <li class="nav-item"><a class="nav-link" href="bsm_volatility.html">IV</a></li>
+        <li class="nav-item"><a class="nav-link active" href="bsm_chain_3.html" aria-current="page">Option Chain</a></li>
+        <li class="nav-item"><a class="nav-link" href="bsm_interact.html">Simulator</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container pb-4">
+    <h1 class="mb-3">Option Chain</h1>
+    <p class="text-muted">Theoretical prices use a 0.25% annual interest rate.</p>
+
+    <form id="chain-form" class="row g-3 align-items-end mb-4">
+      <div class="col-6 col-lg">
+        <label class="form-label" for="current-date">Valuation date</label>
+        <input class="form-control" type="date" id="current-date" required>
+      </div>
+      <div class="col-6 col-lg">
+        <label class="form-label" for="expiry-date">First expiration</label>
+        <input class="form-control" type="date" id="expiry-date" required>
+      </div>
+      <div class="col-6 col-lg">
+        <label class="form-label" for="stock-price">Stock price ($)</label>
+        <input class="form-control" type="number" id="stock-price" min="0.01" step="0.01" value="100" required>
+      </div>
+      <div class="col-6 col-lg">
+        <label class="form-label" for="volatility">Volatility (%)</label>
+        <input class="form-control" type="number" id="volatility" min="0" step="any" value="20" required>
+      </div>
+      <div class="col-12 col-lg-auto">
+        <button class="btn btn-primary" type="submit">Update chain</button>
+      </div>
+    </form>
+
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-2">
+      <div>
+        <label class="form-label" for="expiration-offset">Expiration</label>
+        <select id="expiration-offset" class="form-select">
+          <option value="0">Front month</option>
+          <option value="30">Front month + 30 days</option>
+          <option value="60">Front month + 60 days</option>
+        </select>
+      </div>
+      <p id="expiration-summary" class="text-muted mb-1" aria-live="polite"></p>
+    </div>
+
+    <div class="table-responsive" tabindex="0" role="region" aria-label="Theoretical option prices and Greeks">
+      <table id="option-chain" class="table table-sm table-striped table-hover text-end align-middle">
+        <thead class="table-light">
+          <tr>
+            <th colspan="3" scope="colgroup" class="text-center">Call</th>
+            <th rowspan="2" scope="col" class="strike-column">Strike ($)</th>
+            <th colspan="3" scope="colgroup" class="text-center">Put</th>
+            <th rowspan="2" scope="col">Gamma</th>
+            <th rowspan="2" scope="col">Vega</th>
+          </tr>
+          <tr>
+            <th scope="col">Premium ($)</th>
+            <th scope="col">Delta</th>
+            <th scope="col">Theta</th>
+            <th scope="col">Premium ($)</th>
+            <th scope="col">Delta</th>
+            <th scope="col">Theta</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
 </body>
 </html>
