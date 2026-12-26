@@ -320,7 +320,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.field input.is-invalid { border-color: #b52535; }
+.field input[aria-invalid="true"] { border-color: #b52535; }
 
 .help-text {
   margin: 0;
@@ -496,4 +496,39 @@ body {
   .tool-launchers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tool-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .tool-link { padding: 1.25rem; }
+}
+
+.quote-lookup {
+  margin: 0 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding-inline: 0.7rem;
+}
+
+.quote-lookup .disclosure-body { padding-bottom: 0.75rem; }
+.quote-fields { display: grid; gap: 0.65rem; }
+.quote-status:empty { display: none; }
+
+@media (min-width: 62rem) {
+  .quote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.quote-key-saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+}
+
+.quote-limit-notice {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #e3c888;
+  border-radius: 0.6rem;
+  background: #fff2d9;
+  color: #593f17;
+  font-size: 0.875rem;
+}
+
+.quote-selected-symbol {
+  color: var(--muted);
 }

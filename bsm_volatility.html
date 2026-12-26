@@ -12,6 +12,7 @@
   <script type='module' src='bsm_volatility.js'></script>
 
   <title>Implied Volatility Calculator | PTT Options</title>
+  <script type="module" src="stock-quote.js"></script>
 </head>
 
 <body>
@@ -36,42 +37,47 @@
     </div>
 
     <div class="tool-layout">
-      <form class="panel" id="iv-form" novalidate aria-labelledby="iv-inputs">
+      <section class="panel" aria-labelledby="iv-inputs">
         <h2 class="panel-heading" id="iv-inputs">Option quote</h2>
-        <fieldset class="option-choice">
-          <legend class="field-label">Option type</legend>
-          <label><input type="radio" name="radio" id="radio-call" value="call" checked> Call</label>
-          <label><input type="radio" name="radio" id="radio-put" value="put"> Put</label>
-        </fieldset>
+        <div data-stock-quote="stock"></div>
+        <form id="iv-form" novalidate aria-labelledby="iv-inputs">
+          <fieldset class="option-choice">
+            <legend class="field-label">Option type</legend>
+            <label><input type="radio" name="radio" id="radio-call" value="call" checked> Call</label>
+            <label><input type="radio" name="radio" id="radio-put" value="put"> Put</label>
+          </fieldset>
 
-        <div class="field-grid">
-          <div class="field">
-            <label for="premium">Option premium ($)</label>
-            <input type="number" inputmode="decimal" id="premium" min="0" step="0.01" value="5" required>
+          <div class="field-grid">
+            <div class="field">
+              <label for="premium">Option premium ($)</label>
+              <input type="number" inputmode="decimal" id="premium" min="0" step="0.01" value="5" aria-describedby="iv-premium-range" required>
+              <p class="help-text mt-1" id="iv-premium-range" hidden></p>
+            </div>
+            <div class="field">
+              <label for="dte">Days to expiry</label>
+              <input type="number" inputmode="numeric" id="dte" min="1" step="1" required>
+            </div>
+            <div class="field">
+              <label for="stock">Stock price ($)</label>
+              <input type="number" inputmode="decimal" id="stock" min="0.01" step="0.01" required>
+            </div>
+            <div class="field">
+              <label for="strike">Strike price ($)</label>
+              <input type="number" inputmode="decimal" id="strike" min="0.01" step="0.01" required>
+            </div>
           </div>
-          <div class="field">
-            <label for="dte">Days to expiry</label>
-            <input type="number" inputmode="numeric" id="dte" min="1" step="1" required>
-          </div>
-          <div class="field">
-            <label for="stock">Stock price ($)</label>
-            <input type="number" inputmode="decimal" id="stock" min="0.01" step="0.01" required>
-          </div>
-          <div class="field">
-            <label for="strike">Strike price ($)</label>
-            <input type="number" inputmode="decimal" id="strike" min="0.01" step="0.01" required>
-          </div>
-        </div>
-        <details class="disclosure">
-          <summary>Model assumptions</summary>
-          <div class="disclosure-body field">
-            <label for="interest">Annual interest rate (%)</label>
-            <input type="number" inputmode="decimal" id="interest" min="0" step="0.01" required>
-            <p class="help-text mt-2">The model assumes the stock pays no dividends.</p>
-          </div>
-        </details>
-        <button class="button button-primary form-apply" id="button-calculate" type="submit">Calculate</button>
-      </form>
+          <p class="help-text mt-2" id="iv-adjustment" role="status" hidden></p>
+          <details class="disclosure">
+            <summary>Model assumptions</summary>
+            <div class="disclosure-body field">
+              <label for="interest">Annual interest rate (%)</label>
+              <input type="number" inputmode="decimal" id="interest" min="0" step="0.01" required>
+              <p class="help-text mt-2">The model assumes the stock pays no dividends.</p>
+            </div>
+          </details>
+          <button class="button button-primary form-apply" id="button-calculate" type="submit">Calculate</button>
+        </form>
+      </section>
 
       <section class="panel result-panel" aria-labelledby="iv-heading">
         <h2 class="panel-heading" id="iv-heading">Annualized volatility</h2>

@@ -1,15 +1,21 @@
 import { priceOptions } from './blackscholes.js';
-import { DEFAULT_SCENARIO, formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
+import { applyStockQuote, formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
 
 const form = document.getElementById('simulator-inputs');
-const strike = document.getElementById('strike');
 const useCall = document.getElementById('button-call');
-const fields = pricingFields({ stock: 'stock', days: 'dte', volatility: 'vol' });
+const fields = pricingFields({ stock: 'stock', days: 'dte', volatility: 'vol', strike: 'strike' });
 const inputs = Object.values(fields);
 const chart = document.querySelector('.premium-chart');
 const chartTracks = chart.querySelectorAll('.chart-track');
 
-strike.value = DEFAULT_SCENARIO.strike;
+const rangeFields = [fields.stock, fields.days, fields.volatility];
+const stockSlider = document.getElementById('slider-stock');
+const defaultStockRange = { min: fields.stock.min, max: fields.stock.max };
+
+function setStockRange(min, max) {
+  fields.stock.min = stockSlider.min = min;
+  fields.stock.max = stockSlider.max = max;
+}
 
 function updateChart(prices) {
   chart.hidden = !prices;
@@ -40,7 +46,7 @@ function updatePage() {
     stock: fields.stock.valueAsNumber,
     days: fields.days.valueAsNumber,
     volatility: fields.volatility.valueAsNumber,
-    strike: Number(strike.value),
+    strike: fields.strike.valueAsNumber,
   }));
 
   updateChart(prices);
@@ -58,13 +64,21 @@ function updatePage() {
   document.getElementById('gauge-vega').textContent = formatNumber(prices?.vega, 4);
 }
 
-for (const input of inputs) {
+fields.stock.addEventListener('stockquote', (event) => {
+  const { price } = event.detail;
+  if (price < Number(fields.stock.min) || price > Number(fields.stock.max)) {
+    setStockRange(Math.max(0.01, Math.floor(price / 2)), Math.ceil(price * 1.5));
+  }
+});
+applyStockQuote(fields.stock);
+
+for (const input of rangeFields) {
   const slider = document.getElementById('slider-' + input.id);
   slider.defaultValue = input.defaultValue;
   slider.value = input.value;
   slider.addEventListener('input', () => {
     input.value = slider.value;
-    updatePage();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
   });
   input.addEventListener('input', () => {
     if (input.validity.valid) slider.value = input.value;
@@ -72,8 +86,11 @@ for (const input of inputs) {
   });
 }
 form.addEventListener('submit', (event) => event.preventDefault());
-form.addEventListener('reset', () => requestAnimationFrame(updatePage));
-strike.addEventListener('change', updatePage);
+form.addEventListener('reset', () => {
+  setStockRange(defaultStockRange.min, defaultStockRange.max);
+  requestAnimationFrame(updatePage);
+});
+fields.strike.addEventListener('input', updatePage);
 for (const button of document.querySelectorAll('[name="option-type"]')) {
   button.addEventListener('change', updatePage);
 }

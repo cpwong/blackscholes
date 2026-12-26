@@ -1,5 +1,5 @@
 import { priceOptions } from './blackscholes.js';
-import { DEFAULT_SCENARIO, pricingInputs } from './bsm_ui.js';
+import { DEFAULT_SCENARIO, describeStockQuote, pricingInputs, readStockQuote } from './bsm_ui.js';
 
 const canvas = document.querySelector('.hero-chart canvas');
 const scenarios = Array.from({ length: 51 }, (_, index) => {
@@ -52,3 +52,15 @@ new ResizeObserver(([entry]) => {
     context.stroke();
   }
 }).observe(canvas);
+
+const quoteNotice = document.getElementById('home-stock-quote');
+function showLastQuote() {
+  const quote = readStockQuote();
+  quoteNotice.hidden = !quote;
+  quoteNotice.textContent = quote ? describeStockQuote(quote) : '';
+}
+
+showLastQuote();
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) showLastQuote();
+});

@@ -78,24 +78,28 @@ export function priceOptions({ stock, strike, time, rate, vol }) {
   };
 }
 
+export function impliedVolatilityPremiumRange(contract, optionType) {
+  if (!validContract(contract) || contract.time === 0 ||
+      (optionType !== 'call' && optionType !== 'put')) {
+    return null;
+  }
+
+  const minPremium = priceOptions({ ...contract, vol: 0 })[optionType].premium;
+  const maxPremium = priceOptions({ ...contract, vol: MAX_IMPLIED_VOLATILITY })[optionType].premium;
+  return Number.isFinite(minPremium) && Number.isFinite(maxPremium) ? { minPremium, maxPremium } : null;
+}
+
 // Find annualized volatility as a fraction within the supported range.
 export function solveImpliedVolatility(contract, optionType, premium) {
-  if (!validContract(contract) || contract.time === 0 ||
-      (optionType !== 'call' && optionType !== 'put') || !Number.isFinite(premium) || premium < 0) {
+  const range = impliedVolatilityPremiumRange(contract, optionType);
+  if (!range || !Number.isFinite(premium) || premium < 0) {
     return { status: 'invalid-input' };
   }
 
-  function premiumAt(vol) {
-    return priceOptions({ ...contract, vol })[optionType].premium;
-  }
-
+  const { minPremium, maxPremium } = range;
   let low = 0;
   let high = MAX_IMPLIED_VOLATILITY;
-  const minPremium = premiumAt(low);
-  const maxPremium = premiumAt(high);
-  if (!Number.isFinite(minPremium) || !Number.isFinite(maxPremium)) return { status: 'invalid-input' };
 
-  const range = { minPremium, maxPremium };
   if (premium < minPremium - IV_PREMIUM_TOLERANCE || premium > maxPremium + IV_PREMIUM_TOLERANCE) {
     return { status: 'out-of-range', ...range };
   }
@@ -107,7 +111,7 @@ export function solveImpliedVolatility(contract, optionType, premium) {
 
   for (let step = 0; step < 64; step++) {
     const mid = (low + high) / 2;
-    const estimate = premiumAt(mid);
+    const estimate = priceOptions({ ...contract, vol: mid })[optionType].premium;
     if (Math.abs(estimate - premium) <= IV_PREMIUM_TOLERANCE) return { status: 'solved', volatility: mid };
     if (estimate < premium) {
       low = mid;

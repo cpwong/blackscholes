@@ -1,5 +1,5 @@
 import { priceOptions } from './blackscholes.js';
-import { formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
+import { applyStockQuote, formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
 
 const fields = pricingFields({
   days: 'dte',
@@ -30,4 +30,5 @@ function updatePage() {
 }
 
 for (const input of inputs) input.addEventListener('input', updatePage);
+applyStockQuote(fields.stock);
 updatePage();

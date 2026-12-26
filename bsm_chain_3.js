@@ -1,5 +1,5 @@
 import { priceOptions } from './blackscholes.js';
-import { DEFAULT_SCENARIO, formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
+import { applyStockQuote, DEFAULT_SCENARIO, formatNumber, pricingFields, pricingInputs, validateFields } from './bsm_ui.js';
 
 const form = document.getElementById('chain-form');
 const valuationDate = document.getElementById('current-date');
@@ -144,4 +144,5 @@ jump.addEventListener('click', () => {
   strike.focus({ preventScroll: true });
   strike.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
 });
+applyStockQuote(fields.stock);
 applyInputs();
