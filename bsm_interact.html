@@ -9,6 +9,7 @@
   <script type="module" src="workshop.js"></script>
   <link rel="stylesheet" href="bsm_interact.css">
   <script type="module" src="bsm_interact.js"></script>
+  <script type="module" src="stock-quote.js"></script>
 </head>
 <body>
   <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
@@ -40,49 +41,53 @@
         </div>
       </section>
 
-      <form class="panel simulator-inputs" id="simulator-inputs" aria-labelledby="scenario-heading">
+      <section class="panel simulator-inputs" aria-labelledby="scenario-heading">
         <div class="simulator-heading">
           <h2 class="panel-heading" id="scenario-heading">Scenario</h2>
-          <button class="button button-secondary" id="reset-simulator" type="reset">Reset</button>
+          <button class="button button-secondary" id="reset-simulator" type="reset" form="simulator-inputs">Reset</button>
         </div>
-        <div class="field mb-3">
-          <label for="strike">Strike price ($)</label>
-          <select id="strike">
-            <option value="150">$150</option>
-            <option value="140">$140</option>
-            <option value="130">$130</option>
-            <option value="120">$120</option>
-            <option value="110">$110</option>
-            <option value="100" selected>$100</option>
-            <option value="90">$90</option>
-            <option value="80">$80</option>
-            <option value="70">$70</option>
-            <option value="60">$60</option>
-            <option value="50">$50</option>
-          </select>
-        </div>
-        <div class="field mb-3">
-          <label for="stock">Stock price ($)</label>
-          <div class="simulator-control" data-field-control>
-            <input type="range" id="slider-stock" aria-label="Stock price slider" min="50" max="150" step="0.01">
-            <input type="number" inputmode="decimal" id="stock" min="50" max="150" step="0.01" required>
+        <div data-stock-quote="stock"></div>
+        <form id="simulator-inputs" aria-labelledby="scenario-heading">
+          <div class="field mb-3">
+            <label for="strike">Strike price ($)</label>
+            <input type="number" inputmode="decimal" id="strike" min="0.01" step="0.01" list="simulator-strikes" required>
+            <datalist id="simulator-strikes">
+              <option value="150"></option>
+              <option value="140"></option>
+              <option value="130"></option>
+              <option value="120"></option>
+              <option value="110"></option>
+              <option value="100"></option>
+              <option value="90"></option>
+              <option value="80"></option>
+              <option value="70"></option>
+              <option value="60"></option>
+              <option value="50"></option>
+            </datalist>
           </div>
-        </div>
-        <div class="field mb-3">
-          <label for="dte">Days to expiry</label>
-          <div class="simulator-control" data-field-control>
-            <input type="range" id="slider-dte" aria-label="Days to expiry slider" min="0" max="365">
-            <input type="number" inputmode="numeric" id="dte" min="0" max="365" required>
+          <div class="field mb-3">
+            <label for="stock">Stock price ($)</label>
+            <div class="simulator-control" data-field-control>
+              <input type="range" id="slider-stock" aria-label="Stock price slider" min="50" max="150" step="0.01">
+              <input type="number" inputmode="decimal" id="stock" min="50" max="150" step="0.01" required>
+            </div>
           </div>
-        </div>
-        <div class="field">
-          <label for="vol">Annual volatility (%)</label>
-          <div class="simulator-control" data-field-control>
-            <input type="range" id="slider-vol" aria-label="Volatility slider" min="0" max="100">
-            <input type="number" inputmode="numeric" id="vol" min="0" max="100" required>
+          <div class="field mb-3">
+            <label for="dte">Days to expiry</label>
+            <div class="simulator-control" data-field-control>
+              <input type="range" id="slider-dte" aria-label="Days to expiry slider" min="0" max="365">
+              <input type="number" inputmode="numeric" id="dte" min="0" max="365" required>
+            </div>
           </div>
-        </div>
-      </form>
+          <div class="field">
+            <label for="vol">Annual volatility (%)</label>
+            <div class="simulator-control" data-field-control>
+              <input type="range" id="slider-vol" aria-label="Volatility slider" min="0" max="100">
+              <input type="number" inputmode="numeric" id="vol" min="0" max="100" required>
+            </div>
+          </div>
+        </form>
+      </section>
 
       <section class="panel simulator-detail" aria-labelledby="component-heading">
         <h2 class="panel-heading" id="component-heading">Premium components</h2>

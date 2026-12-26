@@ -29,14 +29,14 @@ test('satisfies put-call parity and returns the same result across independent s
 });
 
 test('preserves the example workshop premiums and displays the correct put extrinsic value', () => {
-  const scenario = { ...benchmark, time: 90 / DAYS_PER_YEAR, rate: 0.0025 };
+  const scenario = { ...benchmark, time: 90 / DAYS_PER_YEAR, rate: 0.0445 };
   const initial = priceOptions(scenario);
-  assert.equal(initial.call.premium.toFixed(2), '3.99');
-  assert.equal(initial.put.premium.toFixed(2), '3.93');
+  assert.equal(initial.call.premium.toFixed(2), '4.51');
+  assert.equal(initial.put.premium.toFixed(2), '3.42');
 
   const higherStock = priceOptions({ ...scenario, stock: 110 });
-  assert.equal(higherStock.call.premium.toFixed(2), '10.99');
-  assert.equal(higherStock.put.extrinsic.toFixed(2), '0.92');
+  assert.equal(higherStock.call.premium.toFixed(2), '11.84');
+  assert.equal(higherStock.put.extrinsic.toFixed(2), '0.75');
 });
 
 test('prices contracts at expiration and identifies undefined Greeks', () => {

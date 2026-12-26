@@ -12,6 +12,7 @@
   <script type='module' src='bsm_calculator.js'></script>
 
   <title>Option Pricing Calculator | PTT Options</title>
+  <script type="module" src="stock-quote.js"></script>
 </head>
 
 <body>
@@ -38,6 +39,7 @@
     <div class="tool-layout">
       <section class="panel" aria-labelledby="pricing-inputs">
         <h2 class="panel-heading" id="pricing-inputs">Option inputs</h2>
+        <div data-stock-quote="stock"></div>
         <div class="field-grid">
           <div class="field">
             <label for="stock">Stock price ($)</label>

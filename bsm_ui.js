@@ -4,9 +4,57 @@ export const DEFAULT_SCENARIO = Object.freeze({
   days: 90,
   stock: 100,
   strike: 100,
-  interest: 0.25,
+  interest: 4.45,
   volatility: 20,
 });
+
+export const STOCK_SYMBOL_PATTERN = /^[A-Z][A-Z0-9]{0,9}(?:[.-][A-Z0-9]{1,2})?$/;
+const quoteSlot = 'ptt-options:stock-quote:' + new URL('./', location.href).pathname;
+const quoteCurrency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const quoteTime = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'America/New_York',
+});
+
+export function readStockQuote() {
+  try {
+    const quote = JSON.parse(sessionStorage.getItem(quoteSlot));
+    if (typeof quote?.symbol === 'string' && STOCK_SYMBOL_PATTERN.test(quote.symbol) &&
+        Number.isFinite(quote.price) && quote.price >= 0.01 && quote.price < 1e21 &&
+        Number.isFinite(quote.timestamp) && quote.timestamp > 0 &&
+        Number.isFinite(new Date(quote.timestamp).getTime())) {
+      return quote;
+    }
+  } catch {
+    // Pricing still works if browser storage is unavailable.
+  }
+  return null;
+}
+
+export function saveStockQuote(quote) {
+  try {
+    sessionStorage.setItem(quoteSlot, JSON.stringify(quote));
+  } catch {
+    // The quote can still be used in the current tool.
+  }
+}
+
+export function describeStockQuote({ symbol, price, timestamp }) {
+  return symbol + ' last price ' + quoteCurrency.format(price) + ' as of ' + quoteTime.format(timestamp) + ' ET.';
+}
+
+export function applyStockQuote(stock, quote = readStockQuote()) {
+  if (!quote) return false;
+
+  const previousPrice = stock.value;
+  stock.dispatchEvent(new CustomEvent('stockquote', { detail: { price: quote.price } }));
+  stock.value = quote.price.toFixed(2);
+  if (stock.validity.valid) return true;
+
+  stock.value = previousPrice;
+  return false;
+}
 
 export function pricingFields(ids) {
   return Object.fromEntries(Object.entries(ids).map(([name, id]) => {

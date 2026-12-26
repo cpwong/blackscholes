@@ -9,6 +9,7 @@
   <script type="module" src="workshop.js"></script>
   <link rel="stylesheet" href="bsm_chain_3.css">
   <script type="module" src="bsm_chain_3.js"></script>
+  <script type="module" src="stock-quote.js"></script>
 </head>
 <body>
   <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 btn btn-light m-2" href="#main-content">Skip to content</a>
@@ -32,35 +33,38 @@
     </div>
 
     <div class="tool-layout chain-layout">
-      <form id="chain-form" class="panel" novalidate aria-labelledby="chain-inputs">
+      <section class="panel" aria-labelledby="chain-inputs">
         <h2 class="panel-heading" id="chain-inputs">Chain inputs</h2>
+        <div data-stock-quote="stock-price"></div>
+        <form id="chain-form" novalidate aria-labelledby="chain-inputs">
 
-        <div class="field-grid">
-          <div class="field">
-            <label for="stock-price">Stock price ($)</label>
-            <input type="number" inputmode="decimal" id="stock-price" min="0.01" step="0.01" required>
+          <div class="field-grid">
+            <div class="field">
+              <label for="stock-price">Stock price ($)</label>
+              <input type="number" inputmode="decimal" id="stock-price" min="0.01" step="0.01" required>
+            </div>
+            <div class="field">
+              <label for="volatility">Annual volatility (%)</label>
+              <input type="number" inputmode="decimal" id="volatility" min="0" step="any" required>
+            </div>
+            <div class="field field-wide">
+              <label for="expiry-date">First expiration</label>
+              <input type="date" id="expiry-date" required>
+            </div>
           </div>
-          <div class="field">
-            <label for="volatility">Annual volatility (%)</label>
-            <input type="number" inputmode="decimal" id="volatility" min="0" step="any" required>
-          </div>
-          <div class="field field-wide">
-            <label for="expiry-date">First expiration</label>
-            <input type="date" id="expiry-date" required>
-          </div>
-        </div>
 
-        <details class="disclosure">
-          <summary>Model assumptions</summary>
-          <div class="disclosure-body field">
-            <label for="current-date">Valuation date</label>
-            <input type="date" id="current-date" required>
-            <p class="help-text mt-2">Theoretical prices use an annual interest rate of <span id="chain-rate"></span>.</p>
-          </div>
-        </details>
+          <details class="disclosure">
+            <summary>Model assumptions</summary>
+            <div class="disclosure-body field">
+              <label for="current-date">Valuation date</label>
+              <input type="date" id="current-date" required>
+              <p class="help-text mt-2">Theoretical prices use an annual interest rate of <span id="chain-rate"></span>.</p>
+            </div>
+          </details>
 
-        <button class="button button-primary form-apply" type="submit">Update chain</button>
-      </form>
+          <button class="button button-primary form-apply" type="submit">Update chain</button>
+        </form>
+      </section>
 
       <section class="panel result-panel chain-results" aria-labelledby="chain-results">
         <h2 class="panel-heading" id="chain-results" tabindex="-1">Strike comparison</h2>
